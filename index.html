@@ -1,627 +1,212 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-pat="grid">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Yashwanth R — Software Engineer | Full-Stack & AI/ML Portfolio</title>
-<meta name="description" content="Portfolio of Yashwanth R — full-stack & AI/ML engineer graduating 2026 from VIT Vellore. Projects, certifications, live GitHub repos, and contact details for recruiters." />
-<meta name="keywords" content="Yashwanth R, software engineer portfolio, full stack developer, AI ML engineer, fresher software engineer, VIT Vellore, Python developer, machine learning projects, hire fresher" />
-<meta name="author" content="Yashwanth R" />
-<link rel="canonical" href="https://yashraj2523.github.io/" />
-<meta name="theme-color" content="#0a0d14" />
-<meta property="og:title" content="Yashwanth R — Software Engineer" />
-<meta property="og:description" content="Full-stack & AI/ML engineer, M.Tech Software Engineering 2026. Projects, certifications, GitHub & more." />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://yashraj2523.github.io/" />
-<meta name="twitter:card" content="summary" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0d14'/%3E%3Ctext x='16' y='22' font-size='15' font-family='Arial' fill='%236ee7d8' text-anchor='middle'%3EYR%3C/text%3E%3C/svg%3E" />
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230a0d14'/%3E%3Ctext x='90' y='118' font-size='80' font-family='Arial' fill='%236ee7d8' text-anchor='middle'%3EYR%3C/text%3E%3C/svg%3E" />
-<link rel="manifest" href="manifest.json" />
-
-<!-- Google Search Console: replace YOUR_VERIFICATION_CODE then uncomment
-<meta name="google-site-verification" content="YOUR_VERIFICATION_CODE" />
--->
-
-<!-- Google Analytics: replace G-XXXXXXXXXX with your GA4 Measurement ID then uncomment both tags
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-XXXXXXXXXX');
-</script>
--->
-
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yashwanth R — Software Engineer</title>
+<meta name="description" content="Full-stack & AI/ML engineer. M.Tech Software Engineering, VIT Vellore, 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="style.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#eef2ff;--ink:#1632d6;--mut:#4a5fc7;--grid:rgba(22,50,214,.15);--glow:rgba(22,50,214,.55);--card:#fbfcff;
+--serif:'Source Serif 4',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace;--e:cubic-bezier(.65,0,.35,1);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0a1666;--ink:#e6ebff;--mut:#9fb0ff;--grid:rgba(230,235,255,.14);--glow:rgba(230,235,255,.6);--card:#101f86}}
+:root[data-theme="dark"]{--paper:#0a1666;--ink:#e6ebff;--mut:#9fb0ff;--grid:rgba(230,235,255,.14);--glow:rgba(230,235,255,.6);--card:#101f86}
+*,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
+html{scroll-behavior:smooth}html,body{background:var(--paper)}
+body{color:var(--ink);font:300 18px/1.55 var(--serif);overflow-x:hidden}
+a{color:inherit}
+.m{font:500 .72rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 6vw;background:linear-gradient(var(--paper),transparent)}
+nav b{font:500 .95rem var(--mono);letter-spacing:.2em}
+nav .r{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+nav button{font:500 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid var(--ink);padding:7px 11px;border-radius:3px;cursor:pointer;transition:background .25s,color .25s}
+nav button:hover{background:var(--ink);color:var(--paper)}
+#hero{position:relative;min-height:100svh;padding:130px 6vw 90px;overflow:hidden;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px}
+[data-pat=dots] #hero{background-image:radial-gradient(var(--grid) 1.7px,transparent 1.9px);background-size:22px 22px}
+#lit{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--glow) 1px,transparent 1px),linear-gradient(90deg,var(--glow) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(150px 150px at var(--mx,-999px) var(--my,-999px),#000,transparent);mask-image:radial-gradient(150px 150px at var(--mx,-999px) var(--my,-999px),#000,transparent)}
+[data-pat=dots] #lit{background-image:radial-gradient(var(--glow) 1.7px,transparent 1.9px);background-size:22px 22px}
+#copy{position:relative;max-width:min(62%,880px);z-index:2}
+h1{font:300 clamp(2rem,5vw,4.4rem)/1.12 var(--serif);letter-spacing:-.02em}
+#body{margin-top:26px;font-size:clamp(1rem,1.5vw,1.25rem);color:var(--mut);max-width:560px}
+.w{display:inline-block;margin-right:.26em;transition:opacity .25s}
+.building .w:not(.on){opacity:0}
+.box{border:1.5px dashed var(--ink);padding:0 .22em;border-radius:3px}
+.slot{width:.9em;height:.8em;vertical-align:-.05em;margin-right:.3em}
+.building .slot:not(.on){outline:1.5px dashed var(--ink);outline-offset:2px}
+.slot svg{width:100%;height:100%;stroke:var(--ink);fill:none;stroke-width:1.6}
+.cur{display:inline-block;width:2px;height:.9em;background:var(--ink);vertical-align:-.1em;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.obj{position:absolute;z-index:3;background:var(--card);border:1px solid var(--ink);border-radius:3px;padding:16px;--d:1;translate:calc(var(--px,0)*var(--d)*14px + var(--dx,0px)) calc(var(--py,0)*var(--d)*14px + var(--dy,0px));transition:opacity .4s;user-select:none}
+.obj.drag{cursor:grabbing;z-index:9}.fine .obj{cursor:grab}
+.building .obj:not(.placed){opacity:0}
+.obj.fly{transition:transform .9s var(--e),opacity .3s}
+#photo{right:6vw;top:128px;width:min(23vw,290px);padding:8px;rotate:2deg;--d:1.6}
+#photo div{background:var(--ink);line-height:0}
+#photo img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1) contrast(1.15);mix-blend-mode:screen;opacity:.92}
+[data-theme=dark] #photo img{mix-blend-mode:luminosity}
+#photo .m{display:block;margin-top:8px}
+#note{right:calc(6vw + min(10vw,120px));top:calc(128px + min(31vw,386px));width:min(24vw,290px);rotate:-2.5deg;--d:1.2;font-size:.95rem}
+#ess{position:relative;margin-top:40px;max-width:420px;--d:.8}
+.obj .m{color:var(--mut);display:block;margin-bottom:6px}
+.agent{position:absolute;left:0;top:0;z-index:20;pointer-events:none;display:none;transition:transform .9s var(--e);color:var(--c)}
+.agent svg{width:18px;height:18px;fill:currentColor;display:block}
+.agent b{position:absolute;left:14px;top:14px;font:500 .62rem var(--mono);letter-spacing:.06em;background:var(--c);color:#fff;padding:2px 7px;border-radius:2px;white-space:nowrap}
+.sel{position:absolute;z-index:19;pointer-events:none;border:1.5px solid var(--c);}
+.sel i{position:absolute;left:-1.5px;top:-22px;font:500 .62rem var(--mono);background:var(--c);color:#fff;padding:2px 6px;font-style:normal}
+.chip{position:absolute;z-index:21;font:500 .66rem var(--mono);background:var(--ink);color:var(--paper);padding:3px 8px;border-radius:2px;pointer-events:none;animation:pop 1s forwards}
+@keyframes pop{0%{transform:scale(.6);opacity:0}20%{transform:scale(1);opacity:1}80%{opacity:1}100%{opacity:0}}
+section.s{padding:110px 6vw;max-width:1280px;margin:0 auto}
+h2{font:300 clamp(1.8rem,4vw,3rem)/1.1 var(--serif);letter-spacing:-.02em;margin:10px 0 40px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{display:block;text-decoration:none;background:var(--card);border:1px solid var(--ink);border-radius:3px;padding:24px;transition:transform .5s var(--e),box-shadow .5s var(--e)}
+.card:hover{transform:translate(-4px,-4px);box-shadow:6px 6px 0 var(--ink)}
+.card .top{display:flex;justify-content:space-between;color:var(--mut)}
+.card h3{font:400 1.6rem/1.15 var(--serif);margin:18px 0 10px}
+.card p{color:var(--mut);font-size:.98rem}
+.card .go{display:block;margin-top:16px}
+.row{display:grid;grid-template-columns:1.6fr 1fr auto;gap:18px;align-items:baseline;padding:20px 0;border-top:1px solid var(--ink);transition:padding .5s var(--e)}
+.row:last-child{border-bottom:1px solid var(--ink)}.row:hover{padding-left:14px}
+.row h3{font:300 1.5rem/1.2 var(--serif)}
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px 30px}
+.stack p{font:400 .85rem/1.9 var(--mono);color:var(--mut)}.stack .m{color:var(--ink);display:block;margin-bottom:6px}
+#contact h2{font-size:clamp(2.2rem,7vw,5.5rem)}
+.mail{font:300 clamp(1.3rem,4vw,3rem)/1.1 var(--serif);word-break:break-word;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
+.links{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px}.links a{text-decoration:none;border-bottom:1px solid var(--ink)}
+footer{padding:30px 6vw 60px;color:var(--mut)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--e),transform .9s var(--e);transition-delay:calc(var(--s,0)*80ms)}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){#copy{max-width:100%}.obj{position:relative;right:auto;top:auto;width:auto;max-width:360px;margin-top:26px;translate:none;rotate:0deg}.row{grid-template-columns:1fr auto}.row .m:nth-child(2){grid-column:1}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-
-<!-- ================= INTRO SPLASH ================= -->
-<div id="introSplash" class="intro-splash">
-  <div class="intro-splash-inner">
-    <span class="intro-logo">YR<span class="logo-dot">.</span></span>
-    <p>For the full experience — animations, parallax &amp; all the little details —<br><strong>view this on a desktop.</strong></p>
-    <div class="intro-progress"><div class="intro-progress-bar"></div></div>
-  </div>
-  <audio id="introSound" src="audio/intro-chime.mp3" preload="auto"></audio>
-</div>
-
-<!-- ================= AMBIENT BACKGROUND ================= -->
-<div id="wallpaper"></div>
-<canvas id="constellation"></canvas>
-<canvas id="matrixCanvas" class="matrix-canvas hidden"></canvas>
-<div class="grain"></div>
-
-<!-- ================= CONNECT QUICK-JUMP (top-left) ================= -->
-<a href="#connect" class="connect-quickjump" title="Jump to Connect">🔗</a>
-
-<!-- ================= SCROLL SECTION LABEL ================= -->
-<div id="scrollSectionLabel" class="scroll-section-label"></div>
-
-<!-- ================= LIVE CLOCK ================= -->
-<div id="liveClock" class="live-clock" title="Local time">
-  <span id="clockDigital" class="clock-digital"></span>
-  <svg id="clockAnalog" class="clock-analog hidden" viewBox="0 0 100 100">
-    <circle cx="50" cy="50" r="46" class="clock-face" />
-    <line id="clockHourHand" x1="50" y1="50" x2="50" y2="28" class="clock-hand clock-hand-hour" />
-    <line id="clockMinHand" x1="50" y1="50" x2="50" y2="16" class="clock-hand clock-hand-min" />
-    <line id="clockSecHand" x1="50" y1="50" x2="50" y2="12" class="clock-hand clock-hand-sec" />
-    <circle cx="50" cy="50" r="2.5" class="clock-pin" />
-  </svg>
-  <span id="clockDate" class="clock-date"></span>
-</div>
-
-<!-- ================= FONT SIZE CONTROL (always visible) ================= -->
-<div id="fontSizeControl" class="font-size-control" role="group" aria-label="Adjust text size">
-  <button id="fontSizeDown" type="button" aria-label="Decrease text size">A−</button>
-  <button id="fontSizeReset" type="button" aria-label="Reset text size" title="Reset">100%</button>
-  <button id="fontSizeUp" type="button" aria-label="Increase text size">A+</button>
-</div>
-
-<!-- ================= NAV ================= -->
-
-<nav class="navbar viewer-navbar glass">
-  <a href="#" id="logoHome" class="logo">YR<span class="logo-dot">.</span></a>
-  <div class="navlinks" id="navLinks"></div>
-  <div class="nav-actions">
-    <button id="searchBtn" class="icon-btn" title="Search (Ctrl+K)" aria-label="Search and commands">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-    </button>
-    <button id="recruiterModeBtn" class="recruiter-mode-pill" aria-pressed="false" title="Recruiter Mode — see only the essentials: projects, skills, experience, certs, contact">
-      <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M12 2 2 7l10 5 10-5-10-5Zm0 7.5L4.5 6 12 2.5 19.5 6 12 9.5ZM2 13l10 5 10-5v6l-10 5-10-5v-6Z"/></svg>
-      <span class="recruiter-label">Recruiter Mode</span>
-    </button>
-
-    <div class="nav-more-wrap">
-      <button id="navMoreBtn" class="icon-btn" type="button" title="More options" aria-label="More options" aria-haspopup="true" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
-      </button>
-      <div id="navMorePopup" class="nav-more-popup hidden" role="menu" aria-label="More options">
-        <button id="themeToggle" class="nav-more-item" type="button" role="menuitem" aria-label="Toggle light and dark theme">
-          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
-          <svg id="themeIconSun" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" style="display:none"><path d="M12 4V2m0 20v-2M4 12H2m20 0h-2M5.64 5.64 4.22 4.22m15.56 1.42 1.42-1.42M5.64 18.36l-1.42 1.42m15.56-1.42 1.42 1.42M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/></svg>
-          <span>Light / dark theme</span>
-        </button>
-        <button id="soundToggleBtn" class="nav-more-item" type="button" role="menuitem" aria-label="Toggle sound effects" aria-pressed="true">
-          <span class="nav-more-icon">🔊</span><span>Sound effects</span>
-        </button>
-        <button id="compactModeBtn" class="nav-more-item" type="button" role="menuitem" aria-label="Toggle compact view" aria-pressed="false">
-          <span class="nav-more-icon">▤</span><span>Compact view</span>
-        </button>
-        <button id="minimapModeBtn" class="nav-more-item" type="button" role="menuitem" aria-label="Toggle one-page mini-map navigation" aria-pressed="false">
-          <span class="nav-more-icon">🗺</span><span>Mini-map nav</span>
-        </button>
-        <div class="nav-more-divider"></div>
-        <button id="adminLockBtn" class="nav-more-item" type="button" role="menuitem" title="Owner sign in">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5Zm-3 8V6a3 3 0 1 1 6 0v3H9Z"/></svg>
-          <span>Owner sign in</span>
-        </button>
-      </div>
-      <div id="loginPopup" class="login-popup hidden">
-        <div class="admin-field"><label>Email</label><input id="loginEmail" type="email" autocomplete="username" /></div>
-        <div class="admin-field"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" /></div>
-        <button id="loginSubmitBtn" class="btn btn-primary btn-block" type="button">Sign in</button>
-        <p id="loginStatus" class="modal-status"></p>
-      </div>
-    </div>
-
-    <button id="hireMeBtn" type="button" class="navcta btn-magnetic">Hire me</button>
-  </div>
+<nav>
+  <b>YASHWANTH</b>
+  <div class="r"><span class="m" id="clock">VLR</span><button id="bPat">Grid / Dots</button><button id="bTheme">Light / Dark</button><button id="bRep">Skip build</button><button onclick="location.href='admin.html'">Admin</button></div>
 </nav>
 
-<!-- ================= MOBILE BOTTOM TAB BAR ================= -->
-<nav id="mobileBottomBar" class="mobile-bottom-bar glass" aria-label="Mobile section navigation">
-  <a href="#hero" class="mbb-tab" data-section="hero"><span class="mbb-icon">🏠</span><span class="mbb-label">Home</span></a>
-  <a href="#skills" class="mbb-tab" data-section="skills"><span class="mbb-icon">🧠</span><span class="mbb-label">Skills</span></a>
-  <a href="#projects" class="mbb-tab" data-section="projects"><span class="mbb-icon">💼</span><span class="mbb-label">Projects</span></a>
-  <a href="#certs" class="mbb-tab" data-section="certs"><span class="mbb-icon">🏆</span><span class="mbb-label">Certs</span></a>
-  <a href="#contact" class="mbb-tab" data-section="contact"><span class="mbb-icon">✉️</span><span class="mbb-label">Contact</span></a>
-</nav>
-
-<button id="backToTop" class="back-to-top hidden" title="Back to top">↑</button>
-
-<!-- ================= ONE-PAGE MINI-MAP (dot nav) ================= -->
-<nav id="minimapNav" class="minimap-nav hidden" aria-label="Section mini-map"></nav>
-
-<!-- ================= COMMAND PALETTE / GLOBAL SEARCH (Ctrl+K) ================= -->
-<div id="paletteOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Search and commands">
-  <div class="glass modal-box palette-box">
-    <input id="paletteInput" type="text" placeholder="Search projects, skills, certifications… or type a command" autocomplete="off" />
-    <div id="paletteResults" class="palette-results"></div>
-    <div class="palette-hint">↑↓ to navigate · Enter to select · Esc to close</div>
+<section id="hero" class="building">
+  <div id="lit"></div>
+  <div id="copy"><h1 id="lead"></h1><p id="body"></p>
+    <div class="obj" id="ess"><span class="m">Essentially</span>Full-stack engineer with an applied AI/ML core — I design, train, explain and deploy software, from CNN vision systems to secure web platforms.</div>
   </div>
-</div>
+  <div class="obj" id="photo"><div><img id="portrait" alt="Portrait of Yashwanth R" src="images/profile/me1.jpg"></div><span class="m">portrait.jpg</span></div>
+  <div class="obj" id="note"><span class="m">Now</span>Open to full-time roles in software, AI/ML and full-stack. M.Tech at VIT Vellore, CGPA 7.97, graduating 2026.</div>
+</section>
 
-<main id="scaleWrapper">
+<section class="s" id="work">
+  <p class="m rv">Selected work</p><h2 class="rv" style="--s:1">Five things I’ve built.</h2>
+  <div class="cards" id="cards"></div>
+</section>
 
-  <!-- ================= HERO ================= -->
-  <section class="hero" id="hero">
-    <div class="hero-inner hero-grid">
-      <div class="hero-text">
-        <p class="eyebrow" id="heroEyebrow" data-rotate-status>● Open to opportunities — M.Tech Software Engineering, 2026</p>
-        <h1 class="hero-name" data-edit="hero_name">Yashwanth R</h1>
-        <h2 class="hero-role">
-          <span class="role-fixed">I build </span><span id="roleCycler" class="role-cycle">intelligent systems</span>
-        </h2>
-        <p class="hero-sub" data-edit="hero_sub">Full-stack engineer with a deep AI/ML core — I design, train, ship and deploy software that solves problems people actually have. Graduating 2026, looking for my first full-time role.</p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary btn-magnetic">View work</a>
-          <a id="resumeDownloadBtn" href="Yashwanth_Resume.pdf" download class="btn btn-glass btn-magnetic">Download résumé ↓</a>
-          <button id="printResumeBtn" type="button" class="btn btn-glass" title="Open a clean, printable one-page view of this portfolio">🖨 Print résumé view</button>
-        </div>
-        <div class="hero-stats">
-          <div class="stat"><span class="stat-num" id="statProjects" data-count="0">0</span><span class="stat-label">Projects shipped</span></div>
-          <div class="stat"><span class="stat-num" id="statCerts" data-count="0">0</span><span class="stat-label">Certifications</span></div>
-          <div class="stat"><span class="stat-num" id="statLangs" data-count="0">0</span><span class="stat-label">Languages spoken</span></div>
-        </div>
-      </div>
+<section class="s" id="stack">
+  <p class="m rv">Stack</p><h2 class="rv" style="--s:1">What I reach for.</h2>
+  <div class="stack" id="stk"></div>
+</section>
 
-      <div class="hero-photo-wrap">
-        <div id="avatarFlip" class="avatar-flip" role="button" tabindex="0" aria-label="Click to reveal a QR code for this site" title="Click to flip: photo ↔ QR code">
-          <div class="avatar-flip-inner">
-            <div class="avatar-flip-front">
-              <div id="profileSlideshow" class="slideshow glass" tabindex="0" aria-label="Profile photo slideshow">
-                <div id="slideshowTrack" class="slideshow-track"></div>
-                <button id="slidePrev" class="slide-arrow prev" aria-label="Previous photo" type="button">‹</button>
-                <button id="slideNext" class="slide-arrow next" aria-label="Next photo" type="button">›</button>
-                <div id="slideshowDots" class="slideshow-dots"></div>
-              </div>
-            </div>
-            <div class="avatar-flip-back glass">
-              <img id="qrImage" alt="QR code linking to this site" />
-              <p>Scan to share this page</p>
-              <button id="qrCopyBtn" class="btn btn-glass" type="button">Copy link instead</button>
-            </div>
-          </div>
-          <span class="avatar-flip-hint" aria-hidden="true">▦ tap for QR</span>
-        </div>
-      </div>
-    </div>
-    <div class="scroll-cue"><span></span></div>
-  </section>
+<section class="s" id="creds">
+  <p class="m rv">Credentials</p><h2 class="rv" style="--s:1">Learning, certified.</h2>
+  <div id="rows"></div>
+</section>
 
-  <!-- ================= ABOUT ================= -->
-  <section class="section" id="about">
-    <div class="section-head">
-      <span class="tag">About</span>
-      <h2>A little about how I think.</h2>
-    </div>
-    <div class="about-grid">
-      <div class="glass panel about-text" data-edit="about_text">
-        <p>I'm a software engineering postgraduate from VIT Vellore (CGPA 7.97), most at home where full-stack engineering meets applied AI. My work ranges from training CNNs for real-time inference to shipping full-stack apps with role-based access control on production infrastructure.</p>
-        <p>I care about clarity — in code, in explanations, and in the systems I design. I've spent the last few years learning DevOps pipelines, cloud deployment, secure database design, and the discipline of agile delivery, alongside the AI/ML stack: TensorFlow, Keras, OpenCV, NLP and transfer learning.</p>
-        <p>Right now I'm looking for a role where I can take a system from prototype to production — and keep learning the entire way there.</p>
-      </div>
-      <div class="glass panel about-edu">
-        <h3>Education</h3>
-        <div id="eduList"></div>
-        <h3 class="lang-head">Languages</h3>
-        <div class="lang-bars" id="langBars"></div>
-      </div>
-    </div>
-  </section>
+<section class="s" id="contact">
+  <p class="m rv">Contact</p>
+  <h2 class="rv" style="--s:1">Let’s build something that learns.</h2>
+  <a class="mail rv" style="--s:2" href="mailto:yashwanthriya25@gmail.com">yashwanthriya25@gmail.com</a>
+  <p id="ph" class="m rv" style="--s:3;margin-top:22px">+91 84387 72502 · Vellore, India</p>
+  <div id="lnks" class="links m rv" style="--s:4"><a href="https://github.com/Yashraj2523" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/yashraj2523/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://youtube.com/@yashwanthrajesh4726" target="_blank" rel="noopener">YouTube ↗</a><a href="https://yashraj2523.github.io/Yashwanth_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a></div>
+</section>
+<footer class="m">© 2026 Yashwanth R · M.Tech Software Engineering, VIT Vellore · <a href="admin.html">Admin</a></footer>
 
-  <!-- ================= EXPERIENCE ================= -->
-  <section class="section" id="experience">
-    <div class="section-head">
-      <span class="tag">Experience</span>
-      <h2>Where I've worked.</h2>
-    </div>
-    <div class="experience-list" id="experienceList"></div>
-  </section>
-
-  <!-- ================= TIMELINE ================= -->
-  <section class="section" id="timeline">
-    <div class="section-head">
-      <span class="tag">Journey</span>
-      <h2>Everything, in order.</h2>
-    </div>
-    <div class="timeline-track" id="timelineTrack"></div>
-  </section>
-
-  <!-- ================= SKILLS ================= -->
-  <section class="section" id="skills">
-    <div class="section-head">
-      <span class="tag">Skills</span>
-      <h2>The stack I reach for.</h2>
-    </div>
-    <div class="skills-grid" id="skillsGrid">
-      <!-- populated by JS from SITE_DATA so it's editable -->
-    </div>
-  </section>
-
-  <!-- ================= SKILL MATCH ANALYZER ================= -->
-  <section class="section" id="skillMatch">
-    <div class="section-head">
-      <span class="tag">For Recruiters</span>
-      <h2>See how well I match your role.</h2>
-      <p class="muted" style="margin-top:8px;">Paste a job description below — I'll check it against my listed skills instantly, right here in your browser. Nothing is sent anywhere.</p>
-    </div>
-    <div class="glass panel" style="max-width:760px;">
-      <textarea id="jdInput" placeholder="Paste the job description or required skills here…" style="width:100%; min-height:130px; background:rgba(0,0,0,.18); border:1px solid var(--glass-border); border-radius:12px; padding:14px; color:var(--ink-0); font-size:.9rem; font-family:inherit; resize:vertical;"></textarea>
-      <div style="display:flex; gap:12px; align-items:center; margin-top:14px; flex-wrap:wrap;">
-        <button id="analyzeJdBtn" type="button" class="btn btn-primary">Check my match</button>
-        <span id="jdMatchScore" class="muted" style="font-size:.9rem;"></span>
-      </div>
-      <div id="jdMatchResults" style="margin-top:16px;"></div>
-    </div>
-  </section>
-
-  <!-- ================= PROJECTS ================= -->
-  <section class="section" id="projects">
-    <div class="section-head">
-      <span class="tag">Projects</span>
-      <h2>Things I've shipped.</h2>
-    </div>
-    <div class="projects-grid" id="projectsGrid"></div>
-  </section>
-
-  <!-- ================= GITHUB LIVE ================= -->
-  <section class="section" id="repos">
-    <div class="section-head">
-      <span class="tag">Live from GitHub</span>
-      <h2>Pulled straight from my repositories.</h2>
-    </div>
-    <div id="githubStatsStrip" class="github-stats-strip"></div>
-    <div id="githubStatus" class="github-status">Fetching latest repositories…</div>
-    <div class="repos-grid" id="reposGrid">
-      <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
-    </div>
-    <div class="center-row">
-      <a href="https://github.com/Yashraj2523" target="_blank" rel="noopener" class="btn btn-glass">Open full GitHub profile ↗</a>
-    </div>
-  </section>
-
-  <!-- ================= CERTIFICATIONS ================= -->
-  <section class="section" id="certs">
-    <div class="section-head">
-      <span class="tag">Certifications</span>
-      <h2>Credentials that back the skills.</h2>
-    </div>
-    <div class="certs-list" id="certsList"></div>
-  </section>
-
-  <!-- ================= HOBBIES ================= -->
-  <section class="section" id="hobbies">
-    <div class="section-head">
-      <span class="tag">Beyond the screen</span>
-      <h2>Interests & hobbies.</h2>
-    </div>
-    <div class="hobbies-row" id="hobbiesRow"></div>
-  </section>
-
-  <!-- ================= ACHIEVEMENTS & PUBLICATIONS ================= -->
-  <section class="section" id="achievements">
-    <div class="section-head">
-      <span class="tag">Recognition</span>
-      <h2>Achievements & publications.</h2>
-    </div>
-    <div class="achievements-grid" id="achievementsGrid"></div>
-    <div class="publications-list" id="publicationsList"></div>
-  </section>
-
-  <div id="customSectionsContainer"></div>
-
-  <!-- ================= CONNECT ================= -->
-  <section class="section" id="connect">
-    <div class="section-head">
-      <span class="tag">Connect</span>
-      <h2>Find me elsewhere.</h2>
-    </div>
-    <div class="connect-grid" id="connectGrid">
-
-      <div class="glass panel connect-card">
-        <div class="connect-top">
-          <svg class="connect-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.66.5 12.02c0 5.09 3.29 9.4 7.86 10.93.58.1.79-.25.79-.56v-2.17c-3.2.69-3.88-1.37-3.88-1.37-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.74.4-1.26.72-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.2-3.1-.12-.29-.52-1.47.11-3.06 0 0 .98-.31 3.2 1.18a11.1 11.1 0 0 1 5.83 0c2.22-1.5 3.2-1.18 3.2-1.18.63 1.59.23 2.77.11 3.06.75.81 1.2 1.84 1.2 3.1 0 4.43-2.7 5.4-5.27 5.69.42.36.78 1.07.78 2.16v3.2c0 .31.21.67.8.56 4.56-1.53 7.85-5.84 7.85-10.93C23.5 5.66 18.35.5 12 .5Z"/></svg>
-          <div><h3>GitHub</h3><p>Live repos shown above ↑</p></div>
-        </div>
-        <p class="muted">@Yashraj2523 — code, experiments, AI projects, full-stack builds.</p>
-        <a href="https://github.com/Yashraj2523" target="_blank" rel="noopener" class="btn btn-glass btn-block">Visit GitHub ↗</a>
-      </div>
-
-      <div class="glass panel connect-card" id="linkedinCard">
-        <div class="connect-top">
-          <svg class="connect-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.8 0 0 .78 0 1.75v20.5C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.75V1.75C24 .78 23.2 0 22.22 0Z"/></svg>
-          <div><h3>LinkedIn</h3><p>Professional profile</p></div>
-        </div>
-        <p class="muted" data-edit="linkedin_blurb">Experience, recommendations and the full professional timeline — connect with me there.</p>
-        <a href="https://www.linkedin.com/in/yashraj2523/" target="_blank" rel="noopener" class="btn btn-glass btn-block">View LinkedIn ↗</a>
-      </div>
-
-      <div class="glass panel connect-card connect-card-youtube" id="youtubeCard">
-        <div class="yt-banner" id="ytBanner">
-          <img id="ytBannerImg" alt="YouTube channel banner" loading="lazy" onerror="this.closest('.yt-banner').classList.add('yt-banner-fallback'); this.style.display='none';" />
-          <div class="yt-banner-overlay"></div>
-        </div>
-        <div class="yt-card-body">
-          <img id="ytLogoImg" class="yt-logo" alt="Channel logo" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 72 72%27%3E%3Crect width=%2772%27 height=%2772%27 rx=%2736%27 fill=%27%23ff0000%27/%3E%3Cpath d=%27M30 24l18 12-18 12V24Z%27 fill=%27%23fff%27/%3E%3C/svg%3E';" />
-          <div class="yt-card-info">
-            <h3>YouTube</h3>
-            <p class="muted">Tutorials, builds &amp; demos</p>
-            <p id="ytSubs" class="yt-subs"></p>
-          </div>
-          <a href="https://youtube.com/@yashwanthrajesh4726" target="_blank" rel="noopener" class="btn btn-primary yt-visit-btn">▶ Visit My YouTube Channel</a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ================= CONTACT ================= -->
-  <section class="section contact-section" id="contact">
-    <div class="glass panel contact-panel">
-      <span class="tag">Get in touch</span>
-      <h2>Let's build something.</h2>
-      <p class="muted">I'm actively looking for full-time roles in software engineering / AI-ML / full-stack development. Reach out — I reply fast.</p>
-      <div class="contact-row">
-        <a href="mailto:yashwanthriya25@gmail.com" class="contact-pill">✉ yashwanthriya25@gmail.com</a>
-        <button id="copyEmailBtn" class="contact-pill" type="button">⧉ Copy email</button>
-        <a href="tel:+918438772502" class="contact-pill">☎ +91 84387 72502</a>
-      </div>
-      <div class="contact-row">
-        <a href="https://github.com/Yashraj2523" target="_blank" class="icon-pill">GitHub</a>
-        <a href="https://www.linkedin.com/in/yashraj2523/" target="_blank" class="icon-pill">LinkedIn</a>
-        <a href="https://youtube.com/@yashwanthrajesh4726" target="_blank" class="icon-pill">YouTube</a>
-      </div>
-      <div class="contact-row">
-        <button id="saveContactBtn" type="button" class="btn btn-glass" title="Save my contact details directly to your phone">📇 Save my contact card</button>
-        <a id="bookCallBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary" style="display:none;">📅 Book a 15-min call</a>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <p>© <span id="year"></span> Yashwanth R. Built with intent, not templates. <span id="coffeeEgg" title="" style="cursor:default;">☕</span></p>
-  </footer>
-
-</main>
-
-<button id="funLauncherBtn" class="floating-game-btn" title="Play, get hints & try the quiz">✨</button>
-<button id="quizLauncherBtn" class="floating-quiz-btn gated-icon hidden" title="Quick tech quiz">🧠</button>
-
-<!-- ================= TECH QUIZ ================= -->
-<div id="quizOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Tech quiz">
-  <div class="glass modal-box quiz-box">
-    <button id="quizCloseBtn" class="modal-close" aria-label="Close">✕</button>
-    <div id="quizQuestionView">
-      <h3>🧠 Quick tech quiz</h3>
-      <p class="muted" id="quizQuestionText" style="margin:10px 0 16px;"></p>
-      <div id="quizOptions" class="quiz-options"></div>
-    </div>
-    <div id="quizCorrectView" class="quiz-result hidden">
-      <h3>🎉 Nailed it!</h3>
-      <p class="muted">Here's a little reward for getting it right.</p>
-      <div class="quiz-video-wrap">
-        <iframe id="quizRewardVideoFrame" class="hidden" src="" title="Reward video" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-        <video id="quizRewardVideoLocal" class="hidden" controls playsinline></video>
-      </div>
-      <button id="quizPlayAgainBtn" class="btn btn-glass" style="margin-top:14px;">Try another question</button>
-    </div>
-    <div id="quizWrongView" class="quiz-result hidden">
-      <h3>Close, but not quite!</h3>
-      <p class="muted">No worries — there's still a small gift waiting for you. Want another shot at it?</p>
-      <div class="quiz-retry-row">
-        <button id="quizRetryBtn" class="btn btn-primary">Yes, try again</button>
-        <button id="quizSkipBtn" class="btn btn-glass">Maybe later</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ================= AVATAR ASSISTANT ================= -->
-<button id="avatarAssistantBtn" class="avatar-assistant-btn" title="Ask me something">
-  <img src="images/profile/me1.jpg" alt="Chat with Yashwanth's avatar" />
-</button>
-<div id="avatarAssistantPanel" class="avatar-assistant-panel hidden">
-  <div class="avatar-assistant-head">
-    <img src="images/profile/me1.jpg" alt="" />
-    <div><strong>Ask me anything</strong><span>Scripted assistant — not live, but tries to help</span></div>
-    <button id="avatarAssistantClose" aria-label="Close">✕</button>
-  </div>
-  <div id="avatarAssistantMessages" class="avatar-assistant-messages"></div>
-  <div class="avatar-assistant-quick" id="avatarAssistantQuick"></div>
-  <div class="avatar-assistant-input-row">
-    <input id="avatarAssistantInput" type="text" placeholder="Type a question…" />
-    <button id="avatarAssistantSend" aria-label="Send">➤</button>
-  </div>
-</div>
-
-<!-- ================= FLOATING GIMMICK CONTROLS ================= -->
-<canvas id="fireflyCanvas" class="firefly-canvas"></canvas>
-<div id="floatingStar" class="floating-star hidden" title="Catch me!">⭐</div>
-<button id="gameLauncherBtn" class="floating-game-btn gated-icon hidden" title="Play a mini-game">🎮</button>
-<button id="hintsBtn" class="floating-hints-btn gated-icon hidden" title="Easter egg hints">💡</button>
-<div id="hintsPanel" class="glass hints-panel hidden">
-  <button id="hintsCloseBtn" class="modal-close" aria-label="Close">✕</button>
-  <h3>🔍 Things to find</h3>
-  <ul id="hintsList" class="hints-list"></ul>
-  <p class="settings-hint" id="hintsProgress" style="margin-top:10px;"></p>
-</div>
-
-<!-- ================= HIRE ME ================= -->
-<div id="hireMeOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Contact form">
-  <div class="glass modal-box hire-me-box">
-    <button id="hireMeClose" class="modal-close" aria-label="Close">✕</button>
-    <h3>💼 Let's talk.</h3>
-    <p class="muted modal-sub">Drop your details and what you have in mind — I get notified right away and reply personally.</p>
-    <input id="hireName" type="text" placeholder="Your name" autocomplete="name" required />
-    <input id="hireCompany" type="text" placeholder="Company / organization (optional)" autocomplete="organization" />
-    <input id="hireContact" type="text" placeholder="Email or phone number" autocomplete="email" required />
-    <textarea id="hireMessage" rows="4" placeholder="Role, project, timeline — whatever's useful"></textarea>
-    <input id="hireWebsite" type="text" name="website" class="honeypot-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
-    <button id="hireMeSubmit" class="btn btn-primary btn-block">Send</button>
-    <p id="hireMeStatus" class="modal-status"></p>
-  </div>
-</div>
-
-<!-- ================= VISITOR INFO GATE (before games/hints) ================= -->
-<div id="visitorGateOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Quick intro before you play">
-  <div class="glass modal-box">
-    <button id="visitorGateClose" class="modal-close" aria-label="Close">✕</button>
-    <h3>👋 Quick intro before you play</h3>
-    <p class="muted modal-sub">Tell me who's stopping by — takes 10 seconds, then the games and hidden extras unlock.</p>
-    <input id="visitorName" type="text" placeholder="Your name" autocomplete="name" />
-    <input id="visitorContact" type="text" placeholder="Email, mobile, or Instagram handle" autocomplete="email" />
-    <button id="visitorGateSubmit" class="btn btn-primary btn-block">Unlock & continue</button>
-    <p id="visitorGateStatus" class="modal-status"></p>
-  </div>
-</div>
-
-<!-- ================= GAME HUB (Bug Squash / Snake / Dino) ================= -->
-<div id="gameOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Mini-games">
-  <div class="glass modal-box game-box">
-    <button id="gameCloseBtn" class="modal-close" aria-label="Close">✕</button>
-
-    <div id="gameMenu">
-      <h3>🎮 Mini-games</h3>
-      <p class="muted" style="margin-bottom:14px;">Take a break. High scores are saved on this device.</p>
-      <div class="game-menu-grid">
-        <button class="game-menu-card" data-game="bugsquash"><span>🐛</span>Bug Squash</button>
-        <button class="game-menu-card" data-game="snake"><span>🐍</span>Snake</button>
-        <button class="game-menu-card" data-game="dino"><span>🦖</span>Dino Runner</button>
-      </div>
-    </div>
-
-    <div id="gameBugSquash" class="game-panel hidden">
-      <button class="game-back-btn" data-back>← Games</button>
-      <h3>🐛 Bug Squash</h3>
-      <p class="muted">Squash bugs before they reach the bottom.</p>
-      <div class="game-hud"><span>Score: <strong id="gameScore">0</strong></span><span>Time: <strong id="gameTime">30</strong>s</span><span>Best: <strong id="gameBest">0</strong></span></div>
-      <div id="gameField" class="game-field">
-        <div id="gameStartOverlay" class="game-start-overlay"><p class="game-howto">🐛 Click bugs before they reach the bottom. Faster reflexes = higher score. 30 seconds on the clock.</p><button id="gameStartBtn" class="btn btn-primary">Start game</button></div>
-      </div>
-    </div>
-
-    <div id="gameSnake" class="game-panel hidden">
-      <button class="game-back-btn" data-back>← Games</button>
-      <h3>🐍 Snake</h3>
-      <p class="muted">Arrow keys or swipe. Eat the 🐛, don't bite yourself.</p>
-      <div class="game-hud"><span>Score: <strong id="snakeScore">0</strong></span><span>Best: <strong id="snakeBest">0</strong></span></div>
-      <div class="game-canvas-wrap">
-        <canvas id="snakeCanvas" width="360" height="360"></canvas>
-        <div id="snakeStartOverlay" class="game-start-overlay"><p class="game-howto">🐍 Use arrow keys (or swipe on mobile) to steer. Eat the 🐛 to grow — don't run into yourself or the walls.</p><button id="snakeStartBtn" class="btn btn-primary">Start game</button></div>
-      </div>
-    </div>
-
-    <div id="gameDino" class="game-panel hidden">
-      <button class="game-back-btn" data-back>← Games</button>
-      <h3>🦖 Dino Runner</h3>
-      <p class="muted">Space, ↑, or tap to jump over the bugs.</p>
-      <div class="game-hud"><span>Score: <strong id="dinoScore">0</strong></span><span>Best: <strong id="dinoBest">0</strong></span></div>
-      <div class="game-canvas-wrap">
-        <canvas id="dinoCanvas" width="360" height="200"></canvas>
-        <div id="dinoStartOverlay" class="game-start-overlay"><p class="game-howto">🦖 Press Space, ↑, or tap to jump over the bugs. It speeds up the longer you survive.</p><button id="dinoStartBtn" class="btn btn-primary">Start game</button></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ================= BADGE TOAST ================= -->
-<div id="badgeToast" class="badge-toast hidden"></div>
-
-<!-- ================= PROJECT POPUP MODAL ================= -->
-<div id="projectModalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="projModalTitle">
-  <div class="glass modal-box project-modal-box">
-    <button class="modal-close" id="projModalClose" aria-label="Close">✕</button>
-    <h3 id="projModalTitle"></h3>
-    <p id="projModalDesc" class="muted"></p>
-    <div id="projModalTags" class="project-tags modal-tags"></div>
-    <div id="projModalMetrics" class="metrics-row"></div>
-    <div id="projModalFeaturesWrap">
-      <h4 class="modal-subhead">Features</h4>
-      <ul id="projModalFeatures" class="modal-feature-list"></ul>
-    </div>
-    <div id="projModalCaseStudyWrap" class="case-study-wrap">
-      <div id="projModalApproachBlock" class="case-study-block">
-        <h4 class="modal-subhead">Approach</h4>
-        <p id="projModalApproach"></p>
-      </div>
-      <div id="projModalChallengesBlock" class="case-study-block">
-        <h4 class="modal-subhead">Challenges</h4>
-        <p id="projModalChallenges"></p>
-      </div>
-      <div id="projModalResultBlock" class="case-study-block">
-        <h4 class="modal-subhead">Result</h4>
-        <p id="projModalResult"></p>
-      </div>
-      <div id="projModalLessonsBlock" class="case-study-block">
-        <h4 class="modal-subhead">What I learned</h4>
-        <p id="projModalLessons"></p>
-      </div>
-    </div>
-    <div id="projModalShotsWrap" class="modal-shots-wrap">
-      <h4 class="modal-subhead">Screenshots</h4>
-      <div id="projModalShots" class="modal-shots-grid"></div>
-    </div>
-    <div class="modal-link-row">
-      <a id="projModalGithub" href="#" target="_blank" rel="noopener" class="btn btn-glass">GitHub ↗</a>
-      <a id="projModalDemo" href="#" target="_blank" rel="noopener" class="btn btn-primary">Live demo ↗</a>
-    </div>
-  </div>
-</div>
-
-<!-- ================= CERTIFICATION POPUP MODAL ================= -->
-<div id="certModalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
-  <div class="glass modal-box cert-modal-box">
-    <button class="modal-close" id="certModalClose" aria-label="Close">✕</button>
-    <h3 id="certModalTitle"></h3>
-    <p id="certModalMeta" class="muted"></p>
-    <div id="certViewerWrap" class="cert-viewer-wrap">
-      <div id="certViewerCanvas" class="cert-viewer-canvas">
-        <div id="certViewerLoading" class="cert-loading hidden">Loading certificate…</div>
-        <img id="certViewerImg" class="cert-viewer-img hidden" alt="Certificate" />
-        <iframe id="certViewerPdf" class="cert-viewer-pdf hidden" title="Certificate PDF"></iframe>
-        <p id="certViewerEmpty" class="muted cert-viewer-empty hidden">Certificate file coming soon.</p>
-      </div>
-      <div class="cert-viewer-controls">
-        <button id="certZoomOut" title="Zoom out">−</button>
-        <button id="certZoomReset" title="Reset zoom">⤾</button>
-        <button id="certZoomFit" title="Fit to screen">⛶</button>
-        <button id="certZoomIn" title="Zoom in">+</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Supabase client (only loaded if you fill in config.js) -->
-<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
-<script src="data.js"></script>
-<script src="app.js"></script>
 <script>
-  if ('serviceWorker' in navigator){
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
-    });
-  }
+const $=s=>document.querySelector(s),R=document.documentElement;
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,fine=matchMedia("(pointer:fine)").matches&&innerWidth>860;
+if(fine)R.classList.add("fine");
+/* content: these defaults are overridden by whatever is saved in Supabase (edit it in admin.html) */
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const DEF={hero_name:"Yashwanth R",hero_sub:"Full-stack engineer with an applied AI/ML core — I design, train, explain and deploy software, from CNN vision systems to secure web platforms.",email:"yashwanthriya25@gmail.com",phone:"+91-8438772502",github_username:"Yashraj2523",linkedin_url:"https://www.linkedin.com/in/yashraj2523/",youtube_url:"https://youtube.com/@yashwanthrajesh4726",resume_url:"Yashwanth_Resume.pdf",
+projects:[{title:"AI-Based Meat Spoilage Detection",tags:["Computer vision"],desc:"CNN model with a FastAPI backend that predicts freshness in real time, with Grad-CAM showing why. 95% accuracy, 50 ms inference, 1000+ samples."},{title:"Online Job Portal",tags:["Full-stack"],desc:"Role-based access control and encrypted storage, deployed to Heroku as a PaaS app."},{title:"Hate Speech Detection",tags:["NLP"],desc:"NLP + SVM detector with auto-transcription and regional-language support."},{title:"AI Virtual Mouse",tags:["Accessibility"],desc:"Full PC control through simple hand gestures, built for people with disabilities."},{title:"Image Quality Enhancer",tags:["Deep learning"],desc:"SRGAN super-resolution that turns low-resolution images into sharp, high-quality ones."}],
+skills:[{category:"Languages",items:["Java","Python","JavaScript"]},{category:"Web & APIs",items:["HTML","CSS","REST APIs","FastAPI","Uvicorn"]},{category:"AI / ML",items:["CNN","NLP","OpenCV","TensorFlow","Keras","Deep learning","Transfer learning"]},{category:"Cloud & data",items:["MySQL","Azure","Heroku"]},{category:"Tools",items:["GitHub","Postman"]},{category:"Systems",items:["Windows","Linux (Kali, Ubuntu)"]}],
+certifications:[{name:"Oracle Java Foundations",issuer:"Oracle",year:"Aug 2025"},{name:"DevOps Fundamentals",issuer:"IBM",year:"Jun 2025"},{name:"AI & Machine Learning from Scratch",issuer:"Udemy",year:"Jan 2025"},{name:"Exploratory Data Analysis",issuer:"Infosys Springboard",year:"Sep 2024"},{name:"Azure AI Fundamentals",issuer:"Microsoft",year:"Jul 2024"}]};
+function render(c){
+ const P=c.projects&&c.projects.length?c.projects:DEF.projects,S=c.skills&&c.skills.length?c.skills:DEF.skills,C=c.certifications&&c.certifications.length?c.certifications:DEF.certifications;
+ const gh="https://github.com/"+(c.github_username||DEF.github_username),em=c.email||DEF.email;
+ $("#cards").innerHTML=P.map((p,i)=>`<a class="card rv" style="--s:${i}" href="${esc(p.github||p.demo||gh)}" target="_blank" rel="noopener"><div class="top m"><span>${esc((p.tags&&p.tags[0])||"Project")}</span><span>${esc(p.date||"0"+(i+1))}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><span class="go m">${p.demo?"Live demo ↗":"View on GitHub ↗"}</span></a>`).join("");
+ $("#stk").innerHTML=S.map((g,i)=>`<div class="rv" style="--s:${i}"><span class="m">${esc(g.category)}</span><p>${(g.items||[]).map(x=>esc(String(x).replace(/:\d{1,3}$/,""))).join(" · ")}</p></div>`).join("");
+ $("#rows").innerHTML=C.map((x,i)=>`<div class="row rv" style="--s:${i}"><h3>${x.file?`<a href="${esc(x.file)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)}</h3><span class="m">${esc(x.issuer)}</span><span class="m">${esc(x.year)}</span></div>`).join("");
+ const m=$(".mail");m.href="mailto:"+em;m.textContent=em;$("#ph").textContent=(c.phone||DEF.phone)+" · Vellore, India";
+ $("#lnks").innerHTML=`<a href="${esc(gh)}" target="_blank" rel="noopener">GitHub ↗</a><a href="${esc(c.linkedin_url||DEF.linkedin_url)}" target="_blank" rel="noopener">LinkedIn ↗</a><a href="${esc(c.youtube_url||DEF.youtube_url)}" target="_blank" rel="noopener">YouTube ↗</a><a href="${esc(c.resume_url||DEF.resume_url)}" target="_blank" rel="noopener">Résumé ↗</a>`;
+ const first=(c.hero_name||DEF.hero_name).split(" ")[0],ed=c.education&&c.education[0],ph=c.profile_photos&&c.profile_photos[0];
+ $("#lead .w").textContent="I’m "+first+",";$("#ess").lastChild.textContent=c.hero_sub||DEF.hero_sub;
+ $("#note").lastChild.textContent=((c.settings&&c.settings.availabilityText)||"Open to full-time roles")+(ed?". "+ed.degree+", "+ed.school+(ed.detail?" · "+ed.detail:"")+".":".");
+ if(ph)$("#portrait").src=ph;
+ document.querySelectorAll(".rv:not(.in)").forEach(el=>io.observe(el));
+}
+/* statement: tokens are words, {b:} outlined phrase, {s:} inline object slot */
+const SL={star:'<svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>',eye:'<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle id="pup" cx="12" cy="12" r="3.2" fill="currentColor"/></svg>',chip:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>'};
+const LEAD=["I’m Yashwanth,","a","software","engineer","who","builds",{b:"intelligent systems"},"that",{s:"eye"},"see,","read","and","decide","—","then","ships","them","as",{s:"chip"},"reliable","full-stack","products."];
+const BODY="M.Tech Software Engineering at VIT Vellore, graduating 2026. CNNs, NLP, FastAPI and secure backends — taken from model to deployment.".split(" ");
+const mk=(t,w)=>typeof t==="string"?`<span class="${w}">${t}</span>`:t.b?`<span class="${w} box">${t.b}</span>`:`<span class="${w} slot" style="color:var(--ink)">${SL[t.s]}</span>`;
+$("#lead").innerHTML=LEAD.map(t=>mk(t,"w")).join("");$("#body").innerHTML=BODY.map(t=>mk(t,"w")).join("");
+const W=[...document.querySelectorAll(".w")],hero=$("#hero"),O=["#ess","#photo","#note"].map(s=>$(s));
+/* live clock, pattern, theme */
+const tick=()=>$("#clock").textContent="VLR "+new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit"}).format(new Date())+" IST";tick();setInterval(tick,20000);
+$("#bPat").onclick=()=>R.dataset.pat=R.dataset.pat==="grid"?"dots":"grid";
+$("#bTheme").onclick=()=>R.dataset.theme=(R.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))==="dark"?"light":"dark";
+/* pointer: lit cell, sway, eye */
+addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();hero.style.setProperty("--mx",e.clientX-r.left+"px");hero.style.setProperty("--my",e.clientY-r.top+"px");
+ $("#lit").style.setProperty("--mx",e.clientX-r.left+"px");$("#lit").style.setProperty("--my",e.clientY-r.top+"px");
+ if(fine&&!reduce){R.style.setProperty("--px",(e.clientX/innerWidth-.5).toFixed(3));R.style.setProperty("--py",(e.clientY/innerHeight-.5).toFixed(3))}
+ const p=$("#pup");if(p){const b=p.getBoundingClientRect(),dx=e.clientX-(b.left+b.width/2),dy=e.clientY-(b.top+b.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(3,d/30);p.style.transform=`translate(${dx/d*k}px,${dy/d*k}px)`}});
+/* drag objects, double-click returns them */
+if(fine)O.forEach(o=>{let sx,sy,ox,oy;o.onpointerdown=e=>{if(hero.classList.contains("building"))return;o.setPointerCapture(e.pointerId);o.classList.add("drag");sx=e.clientX;sy=e.clientY;ox=parseFloat(o.style.getPropertyValue("--dx"))||0;oy=parseFloat(o.style.getPropertyValue("--dy"))||0};
+ o.onpointermove=e=>{if(!o.classList.contains("drag"))return;o.style.setProperty("--dx",ox+e.clientX-sx+"px");o.style.setProperty("--dy",oy+e.clientY-sy+"px")};
+ o.onpointerup=()=>o.classList.remove("drag");o.ondblclick=()=>{o.style.setProperty("--dx","0px");o.style.setProperty("--dy","0px")}});
+/* scroll reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+/* the build: four agent cursors assemble the hero */
+const AG=[["Scout","#ff4d6d"],["Weaver","#0ca678"],["Pilot","#e67700"],["Relay","#7048e8"]].map(([n,c])=>{const a=document.createElement("div");a.className="agent";a.style.setProperty("--c",c);a.innerHTML=`<svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><b>${n}</b>`;hero.appendChild(a);return a});
+let run=0;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rel=el=>{const h=hero.getBoundingClientRect(),b=el.getBoundingClientRect();return{x:b.left-h.left,y:b.top-h.top,w:b.width,h:b.height}};
+const mv=(a,x,y,ms)=>{a.style.transitionDuration=ms+"ms";a.style.transform=`translate(${x}px,${y}px)`};
+function finish(){run++;W.forEach(w=>w.classList.add("on"));O.forEach(o=>{o.classList.add("placed");o.classList.remove("fly");o.style.transform=""});
+ hero.classList.remove("building");AG.forEach(a=>a.style.display="none");document.querySelectorAll(".sel,.chip,.cur").forEach(e=>e.remove());$("#bRep").textContent="Replay build"}
+async function build(){
+ const id=++run,ok=()=>id===run;if(reduce){finish();return}
+ hero.classList.add("building");W.forEach(w=>w.classList.remove("on"));O.forEach(o=>{o.classList.remove("placed");o.classList.add("fly")});$("#bRep").textContent="Skip build";
+ const H=hero.getBoundingClientRect(),away=[[-60,H.height*.3],[H.width+60,H.height*.5],[H.width*.5,H.height+60],[H.width+60,H.height*.2]];
+ AG.forEach((a,i)=>{a.style.display="block";mv(a,away[i][0],away[i][1],0)});
+ const scout=async()=>{const a=AG[0];await sleep(150);for(const w of W){if(!ok())return;const r=rel(w);mv(a,r.x+r.w,r.y+r.h*.4,110);await sleep(75);w.classList.add("on")}};
+ const crew=async(i,o,file,delay)=>{const a=AG[i];await sleep(delay);if(!ok())return;const r=rel(o),ox=(i%2?1:-1)*(H.width*.35),oy=H.height*.25;
+  o.style.transform=`translate(${ox}px,${oy}px)`;o.style.opacity=1;mv(a,r.x+r.w/2+ox,r.y+r.h/2+oy,900);await sleep(950);if(!ok())return;
+  const s=document.createElement("div");s.className="sel";s.style.cssText=`--c:${a.style.getPropertyValue("--c")};left:${r.x+ox}px;top:${r.y+oy}px;width:${r.w}px;height:${r.h}px`;s.innerHTML=`<i>${file}</i>`;s.style.borderColor=a.style.getPropertyValue("--c");hero.appendChild(s);await sleep(300);if(!ok())return;
+  o.style.transform="";o.classList.add("placed");s.style.left=r.x+"px";s.style.top=r.y+"px";s.style.transition="left .9s,top .9s";mv(a,r.x+r.w/2,r.y+r.h/2,900);await sleep(950);if(!ok())return;
+  s.remove();const c=document.createElement("div");c.className="chip";c.textContent="⌘V";c.style.left=r.x+r.w/2+"px";c.style.top=r.y+r.h/2+"px";hero.appendChild(c);setTimeout(()=>c.remove(),1000);await sleep(500);mv(a,away[i][0],away[i][1],900)};
+ await Promise.all([scout(),crew(1,O[1],"portrait.jpg",500),crew(2,O[2],"note.md",1100),crew(3,O[0],"summary.txt",1700)]);
+ if(!ok())return;await sleep(900);if(ok())finish()
+}
+$("#bRep").onclick=()=>hero.classList.contains("building")?finish():build();
+build();
+let sb=null,ch=null;
+async function load(){
+ let c={};
+ try{if(window.supabase&&typeof SUPABASE_URL!=="undefined"&&SUPABASE_URL){
+  sb=sb||supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  const draft=new URLSearchParams(location.search).get("preview")==="draft";
+  let r=await sb.from("site_content").select("content").eq("id",draft?"draft":"main").single();
+  if(!r.data&&draft)r=await sb.from("site_content").select("content").eq("id","main").single();
+  c=(r.data&&r.data.content)||{};
+  if(!ch)ch=sb.channel("sc").on("postgres_changes",{event:"*",schema:"public",table:"site_content",filter:"id=eq.main"},load).subscribe();
+ }}catch(e){console.warn("Using built-in content:",e)}
+ render(Object.assign({},DEF,c));
+}
+load();
 </script>
-<!-- Printable résumé — hidden on screen, populated by JS, shown only during print -->
-<div id="printResumeDoc" class="print-resume-doc"></div>
-
 </body>
 </html>
