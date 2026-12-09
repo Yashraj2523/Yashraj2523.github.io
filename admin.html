@@ -1,532 +1,166 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="robots" content="noindex, nofollow" />
-<title>Admin — Yashwanth R Portfolio</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0d14'/%3E%3Ctext x='16' y='22' font-size='15' font-family='Arial' fill='%236ee7d8' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin — Yashwanth R</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#eef2ff;--ink:#1632d6;--mut:#4a5fc7;--grid:rgba(22,50,214,.12);--card:#fbfcff;--bad:#c92a2a;
+--serif:'Source Serif 4',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0a1666;--ink:#e6ebff;--mut:#9fb0ff;--grid:rgba(230,235,255,.1);--card:#101f86;--bad:#ff8787}}
+:root[data-theme="dark"]{--paper:#0a1666;--ink:#e6ebff;--mut:#9fb0ff;--grid:rgba(230,235,255,.1);--card:#101f86;--bad:#ff8787}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper)}
+body{color:var(--ink);font:300 17px/1.5 var(--serif);min-height:100vh;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px;padding-top:env(safe-area-inset-top,0px)}
+a{color:inherit}.hide{display:none!important}
+.m{font:500 .7rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}.mut{color:var(--mut)}
+.b{font:500 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid var(--ink);padding:8px 12px;border-radius:3px;cursor:pointer;text-decoration:none;transition:background .25s,color .25s;display:inline-block}
+.b:hover{background:var(--ink);color:var(--paper)}.b.pri{background:var(--ink);color:var(--paper)}.b.pri:hover{opacity:.85}
+nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 5vw;background:var(--paper);border-bottom:1px solid var(--ink)}
+nav b{font:500 .95rem var(--mono);letter-spacing:.2em}nav .r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#stat{color:var(--mut)}
+#auth{max-width:380px;margin:12vh auto;padding:30px;background:var(--card);border:1px solid var(--ink);border-radius:3px}
+#auth h1{font:300 2rem/1.1 var(--serif);margin:6px 0 20px}
+label{display:block;margin-bottom:14px}label .m{display:block;margin-bottom:5px;color:var(--mut)}
+input,textarea{width:100%;font:400 .95rem var(--mono);color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:3px;padding:10px 12px}
+textarea{min-height:92px;resize:vertical}input:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
+input[type=file]{margin-top:8px;border-style:dashed;font-size:.8rem}
+#app{display:grid;grid-template-columns:190px 1fr;gap:34px;max-width:1180px;margin:0 auto;padding:34px 5vw 90px}
+aside{position:sticky;top:84px;align-self:start;display:flex;flex-direction:column;gap:6px}
+aside button{font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;text-align:left;color:var(--ink);background:transparent;border:1px solid transparent;padding:10px 12px;border-radius:3px;cursor:pointer}
+aside button:hover{border-color:var(--ink)}aside button.on{background:var(--ink);color:var(--paper)}
+h2{font:300 clamp(1.7rem,3.4vw,2.4rem)/1.1 var(--serif);margin:4px 0 22px}
+.card{background:var(--card);border:1px solid var(--ink);border-radius:3px;padding:22px;margin-bottom:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+details.it{background:var(--card);border:1px solid var(--ink);border-radius:3px;margin-bottom:12px}
+details.it summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;font:400 1.15rem var(--serif)}
+details.it summary::-webkit-details-marker{display:none}
+details.it[open] summary{border-bottom:1px solid var(--ink)}
+.ctl{display:flex;gap:6px}.ctl button{font:500 .62rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid var(--ink);padding:5px 8px;border-radius:3px;cursor:pointer}
+.ctl button:hover{background:var(--ink);color:var(--paper)}.ctl [data-rm]:hover{background:var(--bad);border-color:var(--bad);color:#fff}
+.fs{padding:18px 18px 4px}
+.ph{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--grid)}.ph img{width:56px;height:74px;object-fit:cover;border:1px solid var(--ink)}.ph span{flex:1;word-break:break-all}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--paper);font:500 .72rem var(--mono);letter-spacing:.06em;padding:11px 18px;border-radius:3px;transition:.35s;z-index:60;max-width:92vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:820px){#app{grid-template-columns:1fr;gap:16px}aside{position:static;flex-direction:row;overflow-x:auto}aside button{white-space:nowrap}.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
 </head>
-<body class="admin-page">
-
-<div id="wallpaper"></div>
-<canvas id="constellation"></canvas>
-<div class="grain"></div>
-
-<nav class="navbar glass">
-  <a href="index.html" class="logo">YR<span class="logo-dot">.</span> <span style="font-size:.7rem; color:var(--ink-2); font-weight:400;">/admin</span></a>
-  <span id="navAdminTitle" class="nav-admin-title hidden">Edit your portfolio</span>
-  <div class="nav-actions">
-    <button id="themeToggle" class="icon-btn" title="Toggle light/dark">
-      <svg id="themeIconMoon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
-      <svg id="themeIconSun" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M12 4V2m0 20v-2M4 12H2m20 0h-2M5.64 5.64 4.22 4.22m15.56 1.42 1.42-1.42M5.64 18.36l-1.42 1.42m15.56-1.42 1.42 1.42M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/></svg>
-    </button>
-    <a href="index.html?nointro=1" class="btn btn-glass" style="padding:8px 16px; font-size:.82rem;">View site ↗</a>
-    <div class="nav-auth-wrap">
-      <button id="navSignInBtn" class="btn btn-glass" style="padding:8px 16px; font-size:.82rem;">Sign in</button>
-      <button id="signOutBtn" class="btn btn-glass hidden" style="padding:8px 16px; font-size:.82rem;">Sign out</button>
-      <div id="loginPopup" class="login-popup hidden">
-        <div class="admin-field"><label>Email</label><input id="loginEmail" type="email" autocomplete="username" /></div>
-        <div class="admin-field"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" /></div>
-        <button id="loginSubmitBtn" class="btn btn-primary btn-block">Sign in</button>
-        <p id="loginStatus" class="modal-status"></p>
-      </div>
-    </div>
-  </div>
+<body>
+<nav>
+  <b>ADMIN</b>
+  <div class="r"><span id="stat" class="m"></span><a class="b" href="index.html" target="_blank" rel="noopener">View site ↗</a><button class="b" id="bTheme">Light / Dark</button><button class="b hide" id="bOut">Sign out</button><button class="b pri hide" id="bSave">Save &amp; publish</button></div>
 </nav>
 
-<!-- ================= DASHBOARD (hidden until signed in) ================= -->
-<div id="dashboard" class="admin-shell hidden">
-  <div class="admin-layout">
-  <div class="admin-tabs" id="adminTabs">
-    <div class="admin-search-jump">
-      <input id="adminJumpInput" type="text" placeholder="🔍 Jump to a section…" autocomplete="off" />
-    </div>
+<form id="auth">
+  <p class="m mut">Owner access</p><h1>Sign in to edit the site.</h1>
+  <label><span class="m">Email</span><input id="em" type="email" autocomplete="username" required></label>
+  <label><span class="m">Password</span><input id="pw" type="password" autocomplete="current-password" required></label>
+  <button class="b pri" type="submit">Sign in</button>
+  <p id="aerr" class="m" style="color:var(--bad);margin-top:14px"></p>
+</form>
 
-    <div class="admin-nav-group" data-group="content">
-      <button class="admin-group-head" data-group-toggle="content">
-        <span>📝 Content</span><span class="admin-group-chevron">⌄</span>
-      </button>
-      <div class="admin-group-body">
-        <button class="admin-tab active" data-tab="hero">Hero &amp; About</button>
-        <button class="admin-tab" data-tab="skills">Skills</button>
-        <button class="admin-tab" data-tab="projects">Projects</button>
-        <button class="admin-tab" data-tab="certs">Certifications</button>
-        <button class="admin-tab" data-tab="experience">Experience</button>
-        <button class="admin-tab" data-tab="education">Education</button>
-        <button class="admin-tab" data-tab="achievements">Achievements &amp; Pubs</button>
-        <button class="admin-tab" data-tab="hobbies">Hobbies</button>
+<div id="app" class="hide">
+  <aside id="tabs">
+    <button data-tab="profile" class="on">Profile</button><button data-tab="projects">Projects</button><button data-tab="skills">Skills</button><button data-tab="certifications">Credentials</button><button data-tab="files">Résumé &amp; photos</button>
+  </aside>
+  <main>
+    <section data-pane="profile">
+      <h2>Profile &amp; contact.</h2>
+      <div class="card">
+        <label><span class="m">Name</span><input data-p="hero_name"></label>
+        <label><span class="m">Summary (shown as “Essentially”)</span><textarea data-p="hero_sub"></textarea></label>
+        <label><span class="m">Availability note (shown as “Now”)</span><input data-p="settings.availabilityText" placeholder="Open to full-time roles"></label>
       </div>
-    </div>
-
-    <div class="admin-nav-group" data-group="media">
-      <button class="admin-group-head" data-group-toggle="media">
-        <span>🔗 Connect &amp; Media</span><span class="admin-group-chevron">⌄</span>
-      </button>
-      <div class="admin-group-body">
-        <button class="admin-tab" data-tab="photos">Profile Photos</button>
-        <button class="admin-tab" data-tab="connect">Connect / YouTube</button>
+      <div class="card"><p class="m mut" style="margin-bottom:14px">Education (first entry)</p>
+        <div class="two"><label><span class="m">Degree</span><input data-p="education.0.degree"></label><label><span class="m">School</span><input data-p="education.0.school"></label></div>
+        <label><span class="m">Detail (e.g. CGPA 7.97)</span><input data-p="education.0.detail"></label>
       </div>
-    </div>
-
-    <div class="admin-nav-group" data-group="appearance">
-      <button class="admin-group-head" data-group-toggle="appearance">
-        <span>🎨 Appearance</span><span class="admin-group-chevron">⌄</span>
-      </button>
-      <div class="admin-group-body">
-        <button class="admin-tab" data-tab="settings-theme">Theme &amp; Backgrounds</button>
-        <button class="admin-tab" data-tab="settings-sizing">Sizing &amp; Layout</button>
-        <button class="admin-tab" data-tab="settings-effects">Cursor &amp; Effects</button>
+      <div class="card"><p class="m mut" style="margin-bottom:14px">Contact &amp; links</p>
+        <div class="two"><label><span class="m">Email</span><input data-p="email"></label><label><span class="m">Phone</span><input data-p="phone"></label>
+        <label><span class="m">GitHub username</span><input data-p="github_username"></label><label><span class="m">LinkedIn URL</span><input data-p="linkedin_url"></label></div>
+        <label><span class="m">YouTube URL</span><input data-p="youtube_url"></label>
       </div>
-    </div>
-
-    <div class="admin-nav-group" data-group="behavior">
-      <button class="admin-group-head" data-group-toggle="behavior">
-        <span>⚙️ Site Behavior</span><span class="admin-group-chevron">⌄</span>
-      </button>
-      <div class="admin-group-body">
-        <button class="admin-tab" data-tab="settings-downloads">Résumé &amp; Quiz Video</button>
-        <button class="admin-tab" data-tab="settings-availability">Availability &amp; Booking</button>
-      </div>
-    </div>
-
-    <div class="admin-nav-group" data-group="structure">
-      <button class="admin-group-head" data-group-toggle="structure">
-        <span>🧩 Structure</span><span class="admin-group-chevron">⌄</span>
-      </button>
-      <div class="admin-group-body">
-        <button class="admin-tab" data-tab="sections">Sections</button>
-      </div>
-    </div>
-
-    <div class="admin-nav-group" data-group="advanced">
-      <button class="admin-group-head" data-group-toggle="advanced">
-        <span>🛠️ Advanced</span><span class="admin-group-chevron">⌄</span>
-      </button>
-      <div class="admin-group-body">
-        <button class="admin-tab" data-tab="version-history">Version History</button>
-        <button class="admin-tab" data-tab="settings-danger">Danger Zone</button>
-      </div>
-    </div>
-
-    <div class="admin-nav-group" data-group="insights">
-      <button class="admin-group-head" data-group-toggle="insights">
-        <span>📊 Insights</span><span class="admin-group-chevron">⌄</span>
-      </button>
-      <div class="admin-group-body">
-        <button class="admin-tab" data-tab="analytics">Analytics</button>
-        <button class="admin-tab" data-tab="visitors">Game/Quiz Players</button>
-        <button class="admin-tab" data-tab="hires">Hire Me Inquiries <span id="hiresBadge" class="admin-nav-badge hidden"></span></button>
-      </div>
-    </div>
-  </div>
-
-  <div class="admin-panel-content">
-
-  <!-- ---- HERO & ABOUT ---- -->
-  <section class="admin-panel-section active" data-panel="hero">
-    <div class="glass panel admin-card">
-      <h3 class="admin-card-title">Identity</h3>
-      <div class="admin-field"><label>Hero name</label><input id="f_hero_name" type="text" /></div>
-      <div class="admin-field"><label>Hero subtitle</label><textarea id="f_hero_sub"></textarea></div>
-      <div class="admin-field"><label>Rotating role words (one per line)</label><textarea id="f_roles"></textarea></div>
-    </div>
-    <div class="glass panel admin-card">
-      <h3 class="admin-card-title">About &amp; Contact</h3>
-      <div class="admin-field"><label>About paragraph(s) — one per line, becomes separate paragraphs</label><textarea id="f_about" style="min-height:140px;"></textarea></div>
-      <div class="admin-row">
-        <div class="admin-field"><label>Email</label><input id="f_email" type="email" /></div>
-        <div class="admin-field"><label>Phone</label><input id="f_phone" type="text" /></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ---- PROFILE PHOTOS ---- -->
-  <section class="admin-panel-section" data-panel="photos">
-    <div class="glass panel admin-card">
-      <p class="settings-hint">Upload photos directly — they'll be stored in Supabase Storage and added to the slideshow automatically. Drag isn't supported yet; use the remove (✕) buttons to reorder by removing and re-adding.</p>
-      <div class="upload-row">
-        <input id="photoUploadInput" type="file" accept="image/*" multiple />
-        <span id="photoUploadStatus" class="settings-hint"></span>
-      </div>
-      <div class="upload-preview" id="photoPreviewList"></div>
-    </div>
-  </section>
-
-  <!-- ---- SKILLS ---- -->
-  <section class="admin-panel-section" data-panel="skills">
-    <div class="glass panel admin-card admin-card-full">
-      <div id="skillsRepeatWrap"></div>
-      <button class="admin-add-btn" id="addSkillGroupBtn">+ Add skill category</button>
-    </div>
-  </section>
-
-  <!-- ---- PROJECTS ---- -->
-  <section class="admin-panel-section" data-panel="projects">
-    <div class="glass panel admin-card admin-card-full">
-      <div id="projectsRepeatWrap"></div>
-      <button class="admin-add-btn" id="addProjectBtn">+ Add project</button>
-    </div>
-  </section>
-
-  <!-- ---- CERTIFICATIONS ---- -->
-  <section class="admin-panel-section" data-panel="certs">
-    <div class="glass panel admin-card admin-card-full">
-      <div id="certsRepeatWrap"></div>
-      <button class="admin-add-btn" id="addCertBtn">+ Add certification</button>
-    </div>
-  </section>
-
-  <!-- ---- EXPERIENCE ---- -->
-  <section class="admin-panel-section" data-panel="experience">
-    <div class="glass panel admin-card admin-card-full">
-      <div id="experienceRepeatWrap"></div>
-      <button class="admin-add-btn" id="addExperienceBtn">+ Add experience</button>
-    </div>
-  </section>
-
-  <!-- ---- EDUCATION ---- -->
-  <section class="admin-panel-section" data-panel="education">
-    <div class="glass panel admin-card admin-card-full">
-      <div id="educationRepeatWrap"></div>
-      <button class="admin-add-btn" id="addEducationBtn">+ Add education entry</button>
-    </div>
-    <div class="glass panel admin-card">
-      <h3 style="font-family:var(--font-display); margin-bottom:14px;">Languages</h3>
-      <div id="languagesRepeatWrap"></div>
-      <button class="admin-add-btn" id="addLanguageBtn">+ Add language</button>
-    </div>
-  </section>
-
-  <!-- ---- ACHIEVEMENTS & PUBLICATIONS ---- -->
-  <section class="admin-panel-section" data-panel="achievements">
-    <div class="glass panel admin-card">
-      <h3 style="font-family:var(--font-display); margin-bottom:14px;">Achievements</h3>
-      <div id="achievementsRepeatWrap"></div>
-      <button class="admin-add-btn" id="addAchievementBtn">+ Add achievement</button>
-    </div>
-    <div class="glass panel admin-card">
-      <h3 style="font-family:var(--font-display); margin-bottom:14px;">Publications</h3>
-      <div id="publicationsRepeatWrap"></div>
-      <button class="admin-add-btn" id="addPublicationBtn">+ Add publication</button>
-    </div>
-  </section>
-
-  <!-- ---- HOBBIES ---- -->
-  <section class="admin-panel-section" data-panel="hobbies">
-    <div class="glass panel admin-card admin-card-full">
-      <div id="hobbiesRepeatWrap"></div>
-      <button class="admin-add-btn" id="addHobbyBtn">+ Add hobby</button>
-    </div>
-  </section>
-
-  <!-- ---- CONNECT / YOUTUBE ---- -->
-  <section class="admin-panel-section" data-panel="connect">
-    <div class="glass panel admin-card">
-      <div class="admin-field"><label>GitHub username</label><input id="f_github_username" type="text" /></div>
-      <div class="admin-field"><label>LinkedIn URL</label><input id="f_linkedin_url" type="url" /></div>
-      <div class="admin-field"><label>LinkedIn card blurb</label><textarea id="f_linkedin_blurb"></textarea></div>
-      <div class="admin-field"><label>YouTube channel URL</label><input id="f_youtube_url" type="url" /></div>
-      <div class="admin-field"><label>YouTube subscriber count (text, optional)</label><input id="f_youtube_subs" type="text" placeholder="e.g. 1.2K" /></div>
-
-      <div class="admin-field">
-        <label>YouTube channel banner</label>
-        <div class="upload-row">
-          <input id="ytBannerUploadInput" type="file" accept="image/*" />
-          <span id="ytBannerUploadStatus" class="settings-hint"></span>
-        </div>
-        <div class="upload-preview" id="ytBannerPreview"></div>
-      </div>
-      <div class="admin-field">
-        <label>YouTube channel logo</label>
-        <div class="upload-row">
-          <input id="ytLogoUploadInput" type="file" accept="image/*" />
-          <span id="ytLogoUploadStatus" class="settings-hint"></span>
-        </div>
-        <div class="upload-preview" id="ytLogoPreview"></div>
-      </div>
-    </div>
-    <div class="glass panel admin-card">
-      <h3 style="font-family:var(--font-display); margin-bottom:6px;">More ways to connect</h3>
-      <p class="settings-hint">Add Twitter/X, Instagram, personal blog, Discord, Behance — any other link. Each shows as its own card in the Connect section.</p>
-      <div id="connectLinksRepeatWrap"></div>
-      <button class="admin-add-btn" id="addConnectLinkBtn">+ Add connect link</button>
-    </div>
-  </section>
-
-  <!-- ---- SECTIONS (show/hide, rename, add new) ---- -->
-  <section class="admin-panel-section" data-panel="sections">
-    <div class="glass panel admin-card">
-      <h3 style="font-family:var(--font-display); margin-bottom:6px;">Show / hide sections</h3>
-      <p class="settings-hint">Turn any section off the homepage entirely — instantly, no need for "Save changes".</p>
-      <div id="sectionTogglesWrap"></div>
-    </div>
-    <div class="glass panel admin-card">
-      <h3 style="font-family:var(--font-display); margin-bottom:6px;">Recruiter Mode visibility</h3>
-      <p class="settings-hint">Pick which sections stay hidden when a visitor turns on Recruiter Mode. Everything left unchecked here stays visible in Recruiter Mode.</p>
-      <div id="recruiterTogglesWrap"></div>
-    </div>
-    <div class="glass panel admin-card">
-      <h3 style="font-family:var(--font-display); margin-bottom:6px;">Nav bar links</h3>
-      <p class="settings-hint">Pick which sections get a link in the top nav bar. This is separate from Show/Hide above — a section can stay on the page but skip the nav, or vice versa.</p>
-      <div id="navTogglesWrap"></div>
-    </div>
-    <div class="glass panel admin-card">
-      <h3 style="font-family:var(--font-display); margin-bottom:6px;">Section titles</h3>
-      <p class="settings-hint">Rewrite the small label and heading shown above each section.</p>
-      <div id="sectionTitlesWrap"></div>
-    </div>
-    <div class="glass panel admin-card">
-      <h3 style="font-family:var(--font-display); margin-bottom:6px;">Add a brand-new section</h3>
-      <p class="settings-hint">Each one appears on the homepage, just above the Connect section, in the order listed below. Drag the ⠿ handle to reorder them.</p>
-      <div id="customSectionsRepeatWrap"></div>
-      <button class="admin-add-btn" id="addCustomSectionBtn">+ Add new section</button>
-    </div>
-  </section>
-
-  <!-- ---- SETTINGS ---- -->
-  <!-- ---- APPEARANCE: THEME & BACKGROUNDS ---- -->
-  <section class="admin-panel-section" data-panel="settings-theme">
-    <div class="glass panel admin-card">
-      <h3 class="admin-card-title">Theme palette</h3>
-      <p class="settings-hint">Changes the accent colors used across the whole site (independent of light/dark mode). Saves instantly.</p>
-      <div id="themePaletteRow" class="theme-palette-row"></div>
-    </div>
-    <div class="glass panel admin-card">
-      <h3 class="admin-card-title">Hero layout</h3>
-      <p class="settings-hint">"Centered" is the current default. "Split-screen" gives your photo a full-height half of the hero instead of a card, for a more editorial look.</p>
-      <select id="s_heroLayout">
-        <option value="centered">Centered (default)</option>
-        <option value="split">Split-screen</option>
-      </select>
-    </div>
-    <div class="glass panel admin-card">
-      <h3 class="admin-card-title">Timeline layout</h3>
-      <p class="settings-hint">"Vertical" is the current default stacked timeline. "Horizontal scroller" turns it into a swipeable strip of milestones, which feels less like a plain résumé list.</p>
-      <select id="s_timelineLayout">
-        <option value="vertical">Vertical (default)</option>
-        <option value="horizontal">Horizontal scroller</option>
-      </select>
-    </div>
-    <div class="glass panel admin-card">
-      <h3 class="admin-card-title">Background style</h3>
-      <p class="settings-hint">Choose the animated background behind the whole site. "Space" gives a drifting starfield/galaxy feel; "Dots" is the original constellation look.</p>
-      <select id="s_bgStyle">
-        <option value="dots">Dots (constellation)</option>
-        <option value="space">Space / Galaxy drift</option>
-        <option value="nebula">Nebula clouds</option>
-      </select>
-      <p class="settings-hint" id="bgStyleSavedLabel" style="margin-top:8px;"></p>
-    </div>
-    <div class="glass panel admin-card">
-      <h3 class="admin-card-title">Background wallpaper</h3>
-      <p class="settings-hint">Upload your own image, or pick a ready-made preset below. Leave empty to use just the animated background style above.</p>
-      <div class="upload-row">
-        <input id="wallpaperUploadInput" type="file" accept="image/*" />
-        <span id="wallpaperUploadStatus" class="settings-hint"></span>
-      </div>
-      <div class="upload-preview" id="wallpaperPreview"></div>
-      <p class="settings-hint" style="margin-top:14px;">Or pick a preset:</p>
-      <div id="wallpaperPresetsRow" class="wallpaper-presets-row"></div>
-      <div class="admin-field" style="margin-top:14px; max-width:240px;"><label>Wallpaper dimness (0 = invisible, 100 = full image)</label><input id="s_wallpaperOpacity" type="number" min="0" max="100" /></div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
-        <button id="removeWallpaperBtn" class="btn btn-glass">Reset to default (no wallpaper)</button>
-      </div>
-      <p class="settings-hint" id="wallpaperSaveHint" style="margin-top:8px;"></p>
-    </div>
-  </section>
-
-  <!-- ---- APPEARANCE: SIZING & LAYOUT ---- -->
-  <section class="admin-panel-section" data-panel="settings-sizing">
-    <div class="glass panel admin-card">
-      <h3 class="admin-card-title">Sizing &amp; spacing</h3>
-      <p class="settings-hint">Drag any slider — the live site animates smoothly to the new size instead of snapping (once you save).</p>
-      <div class="admin-row appearance-slider-row">
-        <div class="admin-field slider-field"><label>Icon button size <span class="slider-val" id="v_iconButtonSize"></span></label><input id="s_iconButtonSize" type="range" min="24" max="64" /></div>
-        <div class="admin-field slider-field"><label>Profile photo size <span class="slider-val" id="v_avatarSize"></span></label><input id="s_avatarSize" type="range" min="160" max="600" /></div>
-        <div class="admin-field slider-field"><label>Card corner radius <span class="slider-val" id="v_cardRadius"></span></label><input id="s_cardRadius" type="range" min="0" max="48" /></div>
-        <div class="admin-field slider-field"><label>Glass blur strength <span class="slider-val" id="v_glassBlur"></span></label><input id="s_glassBlur" type="range" min="0" max="40" /></div>
-        <div class="admin-field slider-field"><label>Section spacing <span class="slider-val" id="v_sectionSpacing"></span></label><input id="s_sectionSpacing" type="range" min="40" max="240" /></div>
-      </div>
-      <button id="resetAppearanceBtn" class="btn btn-glass" style="margin-top:12px;">↺ Reset appearance to default</button>
-      <p class="settings-hint" style="margin-top:6px;">Only resets sizes/blur/spacing/cursor/background style — your projects, certs, bio and everything else stay untouched.</p>
-    </div>
-  </section>
-
-  <!-- ---- APPEARANCE: CURSOR & EFFECTS ---- -->
-  <section class="admin-panel-section" data-panel="settings-effects">
-    <div class="glass panel admin-card">
-      <h3 class="admin-card-title">Cursor style</h3>
-      <p class="settings-hint">Site-wide custom cursor + optional particle trail. Both are automatically switched off whenever a visitor turns on Recruiter Mode, so the site always looks clean and professional for that audience.</p>
-      <select id="s_cursorStyle">
-        <option value="default">Default (browser cursor)</option>
-        <option value="dot">Minimal dot</option>
-        <option value="ring">Glowing ring</option>
-        <option value="crosshair">Crosshair</option>
-        <option value="diamond">Diamond</option>
-        <option value="comet">Comet</option>
-        <option value="pixel">Retro pixel</option>
-        <option value="ghost">Soft ghost blur</option>
-        <option value="target">Target lock</option>
-      </select>
-      <label class="admin-checkbox-row">
-        <input type="checkbox" id="s_cursorTrail" />
-        Enable particle trail following the cursor
-      </label>
-    </div>
-    <div class="glass panel admin-card">
-      <h3 class="admin-card-title">Live clock style</h3>
-      <p class="settings-hint">Choose how the fixed clock at the top of the site looks. Date is always shown underneath.</p>
-      <select id="s_clockStyle">
-        <option value="digital">Digital — teal LED</option>
-        <option value="neon">Digital — neon pink/gold</option>
-        <option value="analog">Analog clock face</option>
-      </select>
-    </div>
-    <div class="glass panel admin-card">
-      <h3 class="admin-card-title">Easter eggs &amp; mini-games</h3>
-      <p class="settings-hint">Site-wide on/off switch for every easter egg, gimmick, and mini-game. Visitors never see this control — only you do, here.</p>
-      <label class="admin-checkbox-row">
-        <input type="checkbox" id="s_eggsEnabled" />
-        Enable easter eggs, gimmicks &amp; mini-games for visitors
-      </label>
-    </div>
-  </section>
-
-  <!-- ---- SITE BEHAVIOR: DOWNLOADS & MEDIA ---- -->
-  <section class="admin-panel-section" data-panel="settings-downloads">
-    <div class="glass panel admin-card">
-      <h3 class="admin-card-title">Résumé</h3>
-      <p class="settings-hint">This is the exact file your "Download résumé" button on the homepage links to. Upload a new version any time you update it — saves immediately, no need to touch "Save changes".</p>
-      <div class="upload-row">
-        <input id="resumeUploadInput" type="file" accept=".pdf" />
-        <span id="resumeUploadStatus" class="settings-hint"></span>
-      </div>
-      <p class="settings-hint" id="resumeCurrentLink"></p>
-    </div>
-    <div class="glass panel admin-card">
-      <h3 class="admin-card-title">Quiz reward video</h3>
-      <p class="settings-hint">The video shown when a visitor answers the tech quiz correctly. Upload your own .mp4/.webm/.mov to play it as a local file, in-panel — this is the fix if a YouTube video ever refuses to autoplay/embed in the popup. Leave empty for the default YouTube video.</p>
-      <div class="upload-row">
-        <input id="quizVideoUploadInput" type="file" accept="video/mp4,video/webm,video/quicktime" />
-        <span id="quizVideoUploadStatus" class="settings-hint"></span>
-      </div>
-      <p class="settings-hint" id="quizVideoCurrent"></p>
-      <div class="admin-field" style="margin-top:10px; max-width:420px;">
-        <label>...or paste a YouTube URL / video ID instead</label>
-        <input id="s_quizRewardVideoUrl" type="text" placeholder="https://youtube.com/watch?v=..." />
-      </div>
-      <button id="clearQuizVideoBtn" class="btn btn-glass" style="margin-top:8px;">Reset to default video</button>
-    </div>
-  </section>
-
-  <!-- ---- SITE BEHAVIOR: AVAILABILITY & BOOKING ---- -->
-  <section class="admin-panel-section" data-panel="settings-availability">
-    <div class="glass panel admin-card">
-      <h3 class="admin-card-title">Availability status</h3>
-      <p class="settings-hint">Shown as a colored dot next to your greeting on the homepage. Saves instantly.</p>
-      <div class="admin-field">
-        <label>Status color</label>
-        <select id="s_availabilityStatus">
-          <option value="green">🟢 Actively interviewing</option>
-          <option value="yellow">🟡 Open to offers</option>
-          <option value="gray">⚪ Not currently looking</option>
-        </select>
-      </div>
-      <div class="admin-field">
-        <label>Status text (shown after the dot)</label>
-        <input id="s_availabilityText" type="text" placeholder="e.g. Open to opportunities" />
-      </div>
-    </div>
-    <div class="glass panel admin-card">
-      <h3 class="admin-card-title">Book a call link</h3>
-      <p class="settings-hint">Paste a free Calendly/Cal.com scheduling link — a "📅 Book a 15-min call" button will appear in your Contact section. Leave blank to hide the button.</p>
-      <div class="admin-field">
-        <input id="s_bookingUrl" type="text" placeholder="https://calendly.com/your-name/15min" />
-      </div>
-    </div>
-  </section>
-
-  <!-- ---- ADVANCED: VERSION HISTORY ---- -->
-  <section class="admin-panel-section" data-panel="version-history">
-    <div class="glass panel admin-card admin-card-full">
-      <h3 class="admin-card-title">Version history</h3>
-      <p class="settings-hint">Every time you save, a snapshot of what your site looked like <em>right before</em> that save is kept here automatically — the last 10 are stored. Restoring a version immediately overwrites your live site with it (and that current state is itself saved as a new snapshot first, so restoring is always reversible too).</p>
-      <div id="versionHistoryList" class="version-history-list"></div>
-    </div>
-  </section>
-
-  <!-- ---- ADVANCED: DANGER ZONE ---- -->
-  <section class="admin-panel-section" data-panel="settings-danger">
-    <div class="glass panel admin-card">
-      <h3 class="admin-card-title" style="color:#f06464;">Danger zone</h3>
-      <p class="settings-hint">This overwrites your live database with whatever is currently written in <code>data.js</code>. Use this only if you want to discard everything and start fresh.</p>
-      <button id="resetDefaultsBtn" class="btn btn-glass" style="border-color:rgba(240,80,80,.4); color:#f06464;">Reset to data.js defaults</button>
-    </div>
-  </section>
-
-  <!-- ---- VISITOR LEADS (game/quiz players) ---- -->
-  <section class="admin-panel-section" data-panel="visitors">
-    <div class="glass panel admin-card admin-card-full">
-      <h3 style="font-family:var(--font-display); margin-bottom:6px;">Who's played games/quiz</h3>
-      <p class="settings-hint">Everyone who filled the name/contact gate before playing a game, checking hints, or taking the quiz.</p>
-      <button id="downloadVisitorsBtn" class="btn btn-glass" style="margin:10px 0;">⬇ Download as CSV</button>
-      <div id="visitorLeadsTableWrap" class="admin-data-table-wrap"></div>
-    </div>
-  </section>
-
-  <!-- ---- HIRE ME INQUIRIES ---- -->
-  <section class="admin-panel-section" data-panel="hires">
-    <div class="glass panel admin-card admin-card-full">
-      <h3 style="font-family:var(--font-display); margin-bottom:6px;">Hire Me submissions</h3>
-      <p class="settings-hint">Everyone who filled out the "Hire Me" popup.</p>
-      <button id="downloadHiresBtn" class="btn btn-glass" style="margin:10px 0;">⬇ Download as CSV</button>
-      <div id="hireInquiriesTableWrap" class="admin-data-table-wrap"></div>
-    </div>
-  </section>
-
-  <!-- ---- ANALYTICS ---- -->
-  <section class="admin-panel-section" data-panel="analytics">
-    <div class="glass panel admin-card admin-card-full">
-      <h3 style="font-family:var(--font-display); margin-bottom:6px;">At a glance</h3>
-      <p class="settings-hint">Lightweight, privacy-friendly counters — no cookies, no third-party tracker. Just counts of things that happened on your site.</p>
-      <div id="analyticsSummaryCards" class="analytics-summary-row"></div>
-    </div>
-    <div class="glass panel admin-card admin-card-full">
-      <h3 style="font-family:var(--font-display); margin-bottom:6px;">Most-clicked projects</h3>
-      <div id="analyticsTopProjects" class="admin-data-table-wrap"></div>
-    </div>
-  </section>
-
-  </div>
-
-  <div class="admin-preview-panel" id="adminPreviewPanel">
-    <div class="admin-preview-header">
-      <span>Live preview</span>
-      <div class="admin-preview-actions">
-        <button id="previewRefreshBtn" type="button" title="Refresh preview">🔄</button>
-        <button id="previewToggleBtn" type="button" title="Hide/show preview">✕</button>
-      </div>
-    </div>
-    <iframe id="previewIframe" src="index.html?preview=draft" title="Draft preview" loading="lazy"></iframe>
-  </div>
-  </div>
-
-  <button id="previewShowBtn" class="admin-preview-show-btn hidden" type="button" title="Show live preview">👁 Preview</button>
-
-  <div class="admin-save-bar">
-    <span class="admin-save-status" id="bottomSaveStatus"></span>
-    <button id="saveAllBtn" class="btn btn-glass">💾 Save draft</button>
-    <button id="publishAllBtn" class="btn btn-primary">🚀 Publish</button>
-  </div>
+    </section>
+    <section data-pane="projects" class="hide"><h2>Projects.</h2><div id="l-projects"></div><button class="b" data-add="projects">+ Add project</button></section>
+    <section data-pane="skills" class="hide"><h2>Skills.</h2><div id="l-skills"></div><button class="b" data-add="skills">+ Add skill group</button></section>
+    <section data-pane="certifications" class="hide"><h2>Credentials.</h2><div id="l-certifications"></div><button class="b" data-add="certifications">+ Add certification</button></section>
+    <section data-pane="files" class="hide">
+      <h2>Résumé &amp; photos.</h2>
+      <div class="card"><p class="m mut" style="margin-bottom:10px">Résumé (PDF)</p>
+        <p id="resCur" style="margin-bottom:6px;word-break:break-all"></p>
+        <input type="file" id="upRes" accept=".pdf,application/pdf"><p class="m mut" style="margin-top:8px">Uploading replaces the “Résumé ↗” link on the site.</p></div>
+      <div class="card"><p class="m mut" style="margin-bottom:10px">Photos — the first one is the portrait on the home page</p>
+        <div id="phs"></div><input type="file" id="upPh" accept="image/*"></div>
+    </section>
+  </main>
 </div>
+<div id="toast"></div>
 
-<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
-<script src="data.js"></script>
-<script src="admin.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=document.documentElement;
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+let sb=null,C={},dirty=false,openKey="";
+const L={projects:{t:"title",f:[["title","Title"],["date","Date (e.g. Jun 2025)"],["tags","Tags, comma separated (the first one is the card label)","csv"],["desc","Description","area"],["github","GitHub link"],["demo","Live demo link"]],blank:{title:"New project",tags:[]}},
+skills:{t:"category",f:[["category","Category"],["items","Skills, comma separated (e.g. Python, Java)","csv"]],blank:{category:"New group",items:[]}},
+certifications:{t:"name",f:[["name","Name"],["issuer","Issuer"],["year","Year (e.g. Jul 2024)"],["file","Certificate file URL (image or PDF)","file"]],blank:{name:"New certification"}}};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),3200)};
+const stat=()=>$("#stat").textContent=dirty?"● Unsaved changes":"All changes saved";
+const mark=()=>{dirty=true;stat()};
+const getP=(o,p)=>p.split(".").reduce((a,k)=>a==null?a:a[k],o);
+function setP(o,p,v){const k=p.split(".");k.slice(0,-1).forEach((x,i)=>{if(o[x]==null)o[x]=/^\d+$/.test(k[i+1])?[]:{};o=o[x]});o[k[k.length-1]]=v}
+/* theme + tabs */
+$("#bTheme").onclick=()=>R.dataset.theme=(R.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))==="dark"?"light":"dark";
+$("#tabs").onclick=e=>{const t=e.target.dataset.tab;if(!t)return;$$("#tabs button").forEach(b=>b.classList.toggle("on",b===e.target));$$("[data-pane]").forEach(p=>p.classList.toggle("hide",p.dataset.pane!==t))};
+/* list editors */
+function fld(k,i,f,lb,ty,v){const val=ty==="csv"?(v||[]).join(", "):v||"",at=`data-k="${k}" data-i="${i}" data-f="${f}" data-t="${ty||""}"`;
+ return `<label><span class="m">${lb}</span>${ty==="area"?`<textarea ${at}>${esc(val)}</textarea>`:`<input ${at} value="${esc(val)}">`}${ty==="file"?`<input type="file" data-up="${k}:${i}:${f}" accept="image/*,.pdf">`:""}</label>`}
+function renderList(k){const d=L[k],a=C[k]=C[k]||[];
+ $("#l-"+k).innerHTML=a.map((it,i)=>`<details class="it"${openKey===k+i?" open":""}><summary><span class="t">${esc(it[d.t]||"Untitled")}</span><span class="ctl"><button type="button" data-mv="${k}:${i}:-1">↑</button><button type="button" data-mv="${k}:${i}:1">↓</button><button type="button" data-rm="${k}:${i}">Delete</button></span></summary><div class="fs">${d.f.map(([f,lb,ty])=>fld(k,i,f,lb,ty,it[f])).join("")}</div></details>`).join("")||'<p class="m mut" style="margin-bottom:14px">Nothing here yet.</p>'}
+function renderPhotos(){const a=C.profile_photos=C.profile_photos||[];
+ $("#phs").innerHTML=a.map((u,i)=>`<div class="ph"><img src="${esc(u)}" alt=""><span class="m">${i?"Photo "+(i+1):"Portrait"}</span><span class="ctl">${i?`<button type="button" data-ph="first:${i}">Make portrait</button>`:""}<button type="button" data-ph="rm:${i}">Remove</button></span></div>`).join("")||'<p class="m mut" style="margin-bottom:12px">No photos yet — the site uses images/profile/me1.jpg.</p>';
+ $("#resCur").innerHTML=C.resume_url?`Current: <a href="${esc(C.resume_url)}" target="_blank" rel="noopener">${esc(C.resume_url)}</a>`:"No résumé saved yet."}
+function fill(){$$("[data-p]").forEach(e=>e.value=getP(C,e.dataset.p)||"");Object.keys(L).forEach(renderList);renderPhotos();dirty=false;stat()}
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.dataset.p){setP(C,t.dataset.p,t.value);return mark()}
+ if(t.dataset.k){const it=C[t.dataset.k][+t.dataset.i];it[t.dataset.f]=t.dataset.t==="csv"?t.value.split(",").map(x=>x.trim()).filter(Boolean):t.value;
+  if(t.dataset.f===L[t.dataset.k].t){const s=t.closest("details").querySelector(".t");s.textContent=t.value||"Untitled"}mark()}});
+document.addEventListener("click",e=>{const t=e.target;
+ if(t.dataset.add){const k=t.dataset.add;(C[k]=C[k]||[]).push(JSON.parse(JSON.stringify(L[k].blank)));openKey=k+(C[k].length-1);renderList(k);mark()}
+ if(t.dataset.rm){const[k,i]=t.dataset.rm.split(":");e.preventDefault();if(confirm("Delete this item?")){C[k].splice(+i,1);renderList(k);mark()}}
+ if(t.dataset.mv){const[k,i,d]=t.dataset.mv.split(":"),a=C[k],j=+i+ +d;e.preventDefault();if(j>=0&&j<a.length){[a[+i],a[j]]=[a[j],a[+i]];openKey=k+j;renderList(k);mark()}}
+ if(t.dataset.ph){const[w,i]=t.dataset.ph.split(":"),a=C.profile_photos;if(w==="rm")a.splice(+i,1);else a.unshift(a.splice(+i,1)[0]);renderPhotos();mark()}});
+/* uploads to the portfolio-media bucket */
+async function up(file){const n="uploads/"+Date.now()+"-"+file.name.replace(/[^\w.-]/g,"_");toast("Uploading…");
+ const {error}=await sb.storage.from("portfolio-media").upload(n,file);if(error){toast("Upload failed: "+error.message);return null}
+ return sb.storage.from("portfolio-media").getPublicUrl(n).data.publicUrl}
+document.addEventListener("change",async e=>{const t=e.target,f=t.files&&t.files[0];if(!f)return;let u;
+ if(t.dataset.up){const[k,i,fl]=t.dataset.up.split(":");if(u=await up(f)){C[k][+i][fl]=u;t.previousElementSibling.value=u;mark();toast("Uploaded — save & publish to apply")}}
+ else if(t.id==="upRes"){if(u=await up(f)){C.resume_url=u;renderPhotos();mark();toast("Résumé uploaded — save & publish to apply")}}
+ else if(t.id==="upPh"){if(u=await up(f)){(C.profile_photos=C.profile_photos||[]).push(u);renderPhotos();mark();toast("Photo added — save & publish to apply")}}
+ t.value=""});
+/* auth, load, save */
+async function load(){const {data,error}=await sb.from("site_content").select("content").eq("id","main").single();
+ C=(data&&data.content)||{};if(error)toast("No saved content found — starting fresh.");fill()}
+$("#auth").onsubmit=async e=>{e.preventDefault();$("#aerr").textContent="";
+ if(!window.supabase||typeof SUPABASE_URL==="undefined"||!SUPABASE_URL){$("#aerr").textContent="config.js with your Supabase keys is missing.";return}
+ sb=sb||supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+ const {error}=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});
+ if(error){$("#aerr").textContent=error.message;return}
+ $("#auth").classList.add("hide");$("#app").classList.remove("hide");$("#bSave").classList.remove("hide");$("#bOut").classList.remove("hide");await load()};
+$("#bOut").onclick=async()=>{await sb.auth.signOut();location.reload()};
+$("#bSave").onclick=async()=>{$("#stat").textContent="Saving…";
+ try{const p=await sb.from("site_content").select("content").eq("id","main").single();if(p.data&&p.data.content)await sb.from("site_content_history").insert({content:p.data.content})}catch(x){}
+ const {error}=await sb.from("site_content").upsert([{id:"main",content:C},{id:"draft",content:C}]);
+ if(error){toast("Save failed: "+error.message);stat();return}
+ dirty=false;stat();toast("Published — the live site updates now")};
+addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+</script>
 </body>
 </html>
