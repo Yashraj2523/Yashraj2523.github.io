@@ -45,8 +45,8 @@ h1{font:300 clamp(2rem,5vw,4.4rem)/1.12 var(--serif);letter-spacing:-.02em}
 .obj.fly{transition:transform .9s var(--e),opacity .3s}
 #photo{right:6vw;top:128px;width:min(23vw,290px);padding:8px;rotate:2deg;--d:1.6}
 #photo div{background:var(--ink);line-height:0}
-#photo img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1) contrast(1.15);mix-blend-mode:screen;opacity:.92}
-[data-theme=dark] #photo img{mix-blend-mode:luminosity}
+#photo img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+
 #photo .m{display:block;margin-top:8px}
 #note{right:calc(6vw + min(10vw,120px));top:calc(128px + min(31vw,386px));width:min(24vw,290px);rotate:-2.5deg;--d:1.2;font-size:.95rem}
 #ess{position:relative;margin-top:40px;max-width:420px;--d:.8}
@@ -77,6 +77,18 @@ h2{font:300 clamp(1.8rem,4vw,3rem)/1.1 var(--serif);letter-spacing:-.02em;margin
 .links{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px}.links a{text-decoration:none;border-bottom:1px solid var(--ink)}
 footer{padding:30px 6vw 60px;color:var(--mut)}
 .rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--e),transform .9s var(--e);transition-delay:calc(var(--s,0)*80ms)}.rv.in{opacity:1;transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.chips span{font:500 .78rem var(--mono);border:1px solid var(--ink);padding:8px 14px;border-radius:3px;background:var(--card)}
+.row a{text-decoration:none;border-bottom:1px solid var(--ink)}
+.hide{display:none!important}.mut{color:var(--mut)}
+.ta,.hf input,.hf textarea{width:100%;font:400 .95rem var(--mono);color:var(--ink);background:var(--card);border:1px solid var(--ink);border-radius:3px;padding:11px 12px}.ta{min-height:90px}.hf textarea{min-height:90px}
+.hf{display:grid;gap:10px;max-width:560px;margin-top:44px}.hp{position:absolute!important;left:-9999px}
+.bt{justify-self:start;font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--paper);background:var(--ink);border:1px solid var(--ink);padding:10px 16px;border-radius:3px;cursor:pointer}
+.qr{display:flex;gap:18px;align-items:center;margin-top:40px}.qr img{background:#fff;padding:6px;border:1px solid var(--ink)}.qr a{cursor:pointer}
+#pal{position:fixed;inset:0;z-index:70;background:rgba(0,0,40,.45);display:flex;justify-content:center;padding-top:14vh}
+.pb{width:min(620px,92vw);background:var(--card);border:1px solid var(--ink);border-radius:3px;max-height:64vh;display:flex;flex-direction:column}
+#pi{width:100%;font:400 1rem var(--mono);color:var(--ink);background:var(--card);border:0;border-bottom:1px solid var(--ink);padding:16px;outline:0}
+#pl{overflow:auto}.pr{padding:10px 16px;cursor:pointer;display:flex;gap:12px;align-items:baseline}.pr.on,.pr:hover{background:var(--ink);color:var(--paper)}.pr .m{min-width:86px;opacity:.7}
+@media print{nav,.agent,#lit,#photo,#note,.hf,.qr,.go,#repos,#connect,#ana,#pal,button{display:none!important}:root{--paper:#fff;--ink:#000;--mut:#333;--card:#fff;--grid:transparent}body,html{background:#fff!important}#hero{min-height:0;padding:10px 0;background:none}.rv,.building .w{opacity:1!important;transform:none!important}section.s{padding:18px 0;break-inside:avoid}}
 @media(max-width:860px){#copy{max-width:100%}.obj{position:relative;right:auto;top:auto;width:auto;max-width:360px;margin-top:26px;translate:none;rotate:0deg}.row{grid-template-columns:1fr auto}.row .m:nth-child(2){grid-column:1}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
 </style>
@@ -84,7 +96,7 @@ footer{padding:30px 6vw 60px;color:var(--mut)}
 <body>
 <nav>
   <b>YASHWANTH</b>
-  <div class="r"><span class="m" id="clock">VLR</span><button id="bPat">Grid / Dots</button><button id="bTheme">Light / Dark</button><button id="bRep">Skip build</button><button onclick="location.href='admin.html'">Admin</button></div>
+  <div class="r"><span class="m" id="clock">VLR</span><button id="bRec">Recruiter mode</button><button id="bSrch">Search ⌘K</button><button id="bPat">Grid / Dots</button><button id="bTheme">Light / Dark</button><button id="bRep">Skip build</button></div>
 </nav>
 
 <section id="hero" class="building">
@@ -96,30 +108,45 @@ footer{padding:30px 6vw 60px;color:var(--mut)}
   <div class="obj" id="note"><span class="m">Now</span>Open to full-time roles in software, AI/ML and full-stack. M.Tech at VIT Vellore, CGPA 7.97, graduating 2026.</div>
 </section>
 
+<div id="dynA"></div>
 <section class="s" id="work">
-  <p class="m rv">Selected work</p><h2 class="rv" style="--s:1">Five things I’ve built.</h2>
+  <p class="m rv">Projects</p><h2 class="rv" style="--s:1">Things I’ve shipped.</h2>
   <div class="cards" id="cards"></div>
 </section>
 
 <section class="s" id="stack">
-  <p class="m rv">Stack</p><h2 class="rv" style="--s:1">What I reach for.</h2>
+  <p class="m rv">Skills</p><h2 class="rv" style="--s:1">The stack I reach for.</h2>
   <div class="stack" id="stk"></div>
+  <div class="card rv" id="ana" style="margin-top:34px"><p class="m">Job match · paste a job description</p><textarea id="jd" class="ta" placeholder="Paste a job description or the required skills…"></textarea><button class="bt" id="jb" type="button" style="margin-top:10px">Check my match</button><div id="jr" style="margin-top:14px"></div></div>
+</section>
+
+<section class="s" id="repos">
+  <p class="m rv">Live from GitHub</p><h2 class="rv" style="--s:1">Pulled straight from my repositories.</h2>
+  <div class="chips rv" id="ghs" style="margin:0 0 24px"></div><div class="cards" id="ghr"></div>
 </section>
 
 <section class="s" id="creds">
-  <p class="m rv">Credentials</p><h2 class="rv" style="--s:1">Learning, certified.</h2>
+  <p class="m rv">Certifications</p><h2 class="rv" style="--s:1">Credentials that back the skills.</h2>
   <div id="rows"></div>
 </section>
 
+<div id="dynB"></div>
+<section class="s" id="connect">
+  <p class="m rv">Connect</p><h2 class="rv" style="--s:1">Find me elsewhere.</h2>
+  <div class="cards" id="cnx"></div>
+</section>
 <section class="s" id="contact">
-  <p class="m rv">Contact</p>
-  <h2 class="rv" style="--s:1">Let’s build something that learns.</h2>
+  <p class="m rv">Get in touch</p>
+  <h2 class="rv" style="--s:1">Let’s build something.</h2>
   <a class="mail rv" style="--s:2" href="mailto:yashwanthriya25@gmail.com">yashwanthriya25@gmail.com</a>
   <p id="ph" class="m rv" style="--s:3;margin-top:22px">+91 84387 72502 · Vellore, India</p>
   <div id="lnks" class="links m rv" style="--s:4"><a href="https://github.com/Yashraj2523" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/yashraj2523/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://youtube.com/@yashwanthrajesh4726" target="_blank" rel="noopener">YouTube ↗</a><a href="https://yashraj2523.github.io/Yashwanth_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a></div>
+<form id="hf" class="hf rv" style="--s:5"><p class="m">Send a message</p><input name="n" placeholder="Your name" required><input name="co" placeholder="Company (optional)"><input name="ct" placeholder="Email or phone" required><textarea name="ms" placeholder="Role, project, timeline…"></textarea><input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="bt" type="submit">Send</button><span id="hfs" class="m"></span></form>
+  <div class="qr rv" style="--s:6"><img id="qr" alt="QR code for this page" width="120" height="120"><div class="m">Scan to share this portfolio<br><a href="#" id="cp">Copy link</a> · <a href="#" id="vc">Save contact card</a> · <a href="#" id="pr">Print résumé</a></div></div>
 </section>
 <footer class="m">© 2026 Yashwanth R · M.Tech Software Engineering, VIT Vellore · <a href="admin.html">Admin</a></footer>
 
+<div id="pal" class="hide"><div class="pb"><input id="pi" placeholder="Search projects, skills, sections, commands…" autocomplete="off"><div id="pl"></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
@@ -135,7 +162,7 @@ certifications:[{name:"Oracle Java Foundations",issuer:"Oracle",year:"Aug 2025"}
 function render(c){
  const P=c.projects&&c.projects.length?c.projects:DEF.projects,S=c.skills&&c.skills.length?c.skills:DEF.skills,C=c.certifications&&c.certifications.length?c.certifications:DEF.certifications;
  const gh="https://github.com/"+(c.github_username||DEF.github_username),em=c.email||DEF.email;
- $("#cards").innerHTML=P.map((p,i)=>`<a class="card rv" style="--s:${i}" href="${esc(p.github||p.demo||gh)}" target="_blank" rel="noopener"><div class="top m"><span>${esc((p.tags&&p.tags[0])||"Project")}</span><span>${esc(p.date||"0"+(i+1))}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><span class="go m">${p.demo?"Live demo ↗":"View on GitHub ↗"}</span></a>`).join("");
+ $("#cards").innerHTML=P.map((p,i)=>`<a class="card rv" style="--s:${i}" href="${esc(p.github||p.demo||gh)}" target="_blank" rel="noopener"><div class="top m"><span>${esc((p.tags&&p.tags[0])||"Project")}</span><span>${esc(p.date||"0"+(i+1))}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>${(p.metrics&&p.metrics.length)?`<p class="m" style="margin-top:12px">${p.metrics.map(m=>esc(m.label)+": "+esc(m.value)).join(" · ")}</p>`:""}<span class="go m">${p.demo?"Live demo ↗":"View on GitHub ↗"}</span></a>`).join("");
  $("#stk").innerHTML=S.map((g,i)=>`<div class="rv" style="--s:${i}"><span class="m">${esc(g.category)}</span><p>${(g.items||[]).map(x=>esc(String(x).replace(/:\d{1,3}$/,""))).join(" · ")}</p></div>`).join("");
  $("#rows").innerHTML=C.map((x,i)=>`<div class="row rv" style="--s:${i}"><h3>${x.file?`<a href="${esc(x.file)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)}</h3><span class="m">${esc(x.issuer)}</span><span class="m">${esc(x.year)}</span></div>`).join("");
  const m=$(".mail");m.href="mailto:"+em;m.textContent=em;$("#ph").textContent=(c.phone||DEF.phone)+" · Vellore, India";
@@ -144,8 +171,67 @@ function render(c){
  $("#lead .w").textContent="I’m "+first+",";$("#ess").lastChild.textContent=c.hero_sub||DEF.hero_sub;
  $("#note").lastChild.textContent=((c.settings&&c.settings.availabilityText)||"Open to full-time roles")+(ed?". "+ed.degree+", "+ed.school+(ed.detail?" · "+ed.detail:"")+".":".");
  if(ph)$("#portrait").src=ph;
+ extra(c);
  document.querySelectorAll(".rv:not(.in)").forEach(el=>io.observe(el));
 }
+function extra(c){
+ const V=c.sectionVisibility||{},M=c.sectionMeta||{},A=x=>x||[];
+ const sec=(k,id,tag,h,inner)=>{const m=M[k]||{};return V[k]===false||!inner?"":`<section class="s" id="${id}"><p class="m rv">${esc(m.tag||tag)}</p><h2 class="rv" style="--s:1">${esc(m.heading||h)}</h2>${inner}</section>`};
+ const rows=a=>a.map((r,i)=>`<div class="row rv" style="--s:${i}"><h3>${r[0]}</h3><span class="m">${r[1]||""}</span><span class="m">${r[2]||""}</span>${r[3]?`<p style="grid-column:1/-1;color:var(--mut)">${r[3]}</p>`:""}</div>`).join("");
+ const ps=[...new DOMParser().parseFromString(c.about_text_html||"","text/html").querySelectorAll("p")].map(p=>esc(p.textContent));
+ const about=ps.map(p=>`<p class="rv" style="margin-bottom:16px;max-width:760px">${p}</p>`).join("")+(A(c.languages).length?`<div class="chips rv">${c.languages.map(l=>`<span>${esc(l.name)}</span>`).join("")}</div>`:"");
+ $("#dynA").innerHTML=sec("about","about","About","A little about how I think.",about)+sec("experience","experience","Experience","Where I’ve worked.",rows(A(c.experience).map(e=>[esc(e.role)+(e.org?" · "+esc(e.org):""),esc(e.period),"",esc(e.desc)])))+sec("timeline","timeline","Journey","Everything, in order.",rows(tl(c)));
+ const ach=A(c.achievements).map((a,i)=>`<div class="card rv" style="--s:${i}"><div class="top m"><span>Achievement</span><span>${esc(a.year)}</span></div><h3>${esc(a.title)}</h3><p>${esc(a.desc)}</p></div>`).join("");
+ const hob=A(c.hobbies).length?`<div class="chips rv">${c.hobbies.map(h=>`<span>${esc(h.emoji)} ${esc(h.label)}</span>`).join("")}</div>`:"";
+ $("#dynB").innerHTML=sec("education","education","Education","Where I studied.",rows(A(c.education).map(e=>[esc(e.degree),esc(e.period),esc(e.detail),esc(e.school)])))
+  +sec("achievements","achievements","Recognition","Achievements & publications.",ach?`<div class="cards">${ach}</div>`:"")
+  +sec("publications","publications","Publications","Published work.",rows(A(c.publications).map(p=>[p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.title)}</a>`:esc(p.title),esc(p.venue),esc(p.year)])))
+  +sec("hobbies","hobbies","Beyond the screen","Interests & hobbies.",hob)
+  +A(c.customSections).map(s=>sec("custom:"+s.id,"sec-"+esc(s.id),s.tag,s.heading,A(s.body).map(b=>`<p class="rv" style="margin-bottom:14px;max-width:760px">${esc(b)}</p>`).join(""))).join("");
+ [["projects","#work"],["skills","#stack"],["repos","#repos"],["certs","#creds"],["connect","#connect"],["contact","#contact"]].forEach(([k,q])=>{const e=$(q);if(!e)return;const m=M[k];if(m){if(m.tag)e.querySelector(".m").textContent=m.tag;if(m.heading)e.querySelector("h2").textContent=m.heading}});
+ const lk=$("#lnks"),bk=c.settings&&c.settings.bookingUrl;
+ if(bk)lk.insertAdjacentHTML("afterbegin",`<a href="${esc(bk)}" target="_blank" rel="noopener">Book a call ↗</a>`);
+ lk.insertAdjacentHTML("beforeend",A(c.connectLinks).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label||l.platform)} ↗</a>`).join(""));
+ const gu=c.github_username||DEF.github_username;
+ $("#cnx").innerHTML=[["GitHub","https://github.com/"+gu,"@"+gu],["LinkedIn",c.linkedin_url||DEF.linkedin_url,"Professional profile"],["YouTube",c.youtube_url||DEF.youtube_url,"Builds & demos"]].concat(A(c.connectLinks).map(l=>[l.label||l.platform,l.url,l.platform||"Link"])).map((x,i)=>`<a class="card rv" style="--s:${i}" href="${esc(x[1])}" target="_blank" rel="noopener"><div class="top m"><span>${esc(x[2])}</span><span>↗</span></div><h3>${esc(x[0])}</h3></a>`).join("");
+ ghLoad(gu);CC=c;vis();
+}
+const MO={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+const dk=s=>{let k=0;String(s||"").replace(/(?:([A-Za-z]{3})[a-z]*\.? )?(20\d\d)/g,(m,mo,y)=>{k=Math.max(k,+y*12+(MO[(mo||"").toLowerCase()]||0))});return k};
+function tl(c){const A=x=>x||[];return[...A(c.education).map(e=>[esc(e.degree)+(e.school?" · "+esc(e.school):""),esc(e.period),"Education",esc(e.detail)]),...A(c.experience).map(e=>[esc(e.role)+(e.org?" · "+esc(e.org):""),esc(e.period),"Experience",esc(e.desc)]),...A(c.achievements).map(a=>[esc(a.title),esc(a.year),"Achievement",esc(a.desc)])].sort((a,b)=>dk(b[1])-dk(a[1]))}
+const SEL={about:"#about",experience:"#experience",timeline:"#timeline",projects:"#work",skills:"#stack",repos:"#repos",certs:"#creds",education:"#education",achievements:"#achievements",publications:"#publications",hobbies:"#hobbies",connect:"#connect",contact:"#contact"};
+let CC={},rec=localStorage.rec==="1";
+function vis(){const V=CC.sectionVisibility||{},H=(CC.settings&&CC.settings.recruiterHiddenSections)||["hobbies","connect","achievements","timeline"];Object.entries(SEL).forEach(([k,q])=>{const e=$(q);if(e)e.style.display=V[k]===false||(rec&&H.includes(k))?"none":""});const b=$("#bRec");b.textContent=rec?"Recruiter mode: ON":"Recruiter mode";b.style.background=rec?"var(--ink)":"";b.style.color=rec?"var(--paper)":""}
+$("#bRec").onclick=()=>{rec=!rec;localStorage.rec=rec?"1":"0";vis()};
+async function ghLoad(u){if(ghLoad.u===u)return;ghLoad.u=u;try{const[a,b]=await Promise.all([fetch("https://api.github.com/users/"+u).then(r=>r.json()),fetch("https://api.github.com/users/"+u+"/repos?sort=updated&per_page=8").then(r=>r.json())]);
+ if(!Array.isArray(b))return;const st=b.reduce((n,r)=>n+(r.stargazers_count||0),0);
+ $("#ghs").innerHTML=[[a.public_repos,"repositories"],[st,"stars (latest 8)"],[a.followers,"followers"]].map(x=>`<span>${x[0]} ${x[1]}</span>`).join("");
+ $("#ghr").innerHTML=b.map((r,i)=>`<a class="card rv" style="--s:${i}" href="${esc(r.html_url)}" target="_blank" rel="noopener"><div class="top m"><span>${esc(r.language||"Code")}</span><span>★ ${r.stargazers_count}</span></div><h3>${esc(r.name)}</h3><p>${esc(r.description||"No description yet.")}</p><span class="go m">Open repository ↗</span></a>`).join("");
+ document.querySelectorAll(".rv:not(.in)").forEach(el=>io.observe(el))}catch(e){}}
+const log=(t,m)=>{if(sb)sb.from("site_events").insert({event_type:t,meta:m||null}).then(()=>{},()=>{})};
+document.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;if(a.closest("#lnks")&&/sum/i.test(a.textContent))log("resume_download");else if(a.closest("#cards"))log("project_click",a.querySelector("h3").textContent)});
+$("#jb").onclick=()=>{const jd=$("#jd").value.toLowerCase();if(!jd.trim()){$("#jr").innerHTML='<p class="m">Paste a job description first.</p>';return}
+ const sk=[...new Set((CC.skills&&CC.skills.length?CC.skills:DEF.skills).flatMap(g=>g.items||[]).map(x=>String(x).replace(/:\d{1,3}$/,"").trim()))];
+ const hit=sk.filter(x=>new RegExp("(^|[^a-z0-9])"+x.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"([^a-z0-9]|$)").test(jd)),miss=sk.filter(x=>!hit.includes(x)),pct=Math.round(hit.length/(sk.length||1)*100),n=(CC.hero_name||DEF.hero_name).split(" ")[0];
+ $("#jr").innerHTML=`<p style="font-size:1.5rem">${pct}% match</p><p class="m" style="margin:8px 0">Matched: ${hit.map(esc).join(" · ")||"none"}</p><p class="m mut">Not mentioned: ${miss.map(esc).join(" · ")}</p><p style="margin-top:12px;color:var(--mut)">${esc(n)} matches ${pct}% of the skills listed in this role${hit.length?", including "+hit.slice(0,4).map(esc).join(", "):""}.</p>`};
+$("#hf").onsubmit=async e=>{e.preventDefault();const f=e.target,st=$("#hfs");if(f.website.value)return;
+ const T=JSON.parse(localStorage.hrl||"[]").filter(t=>Date.now()-t<9e5);if(T.length>=3){st.textContent="Please wait a few minutes before sending another message.";return}
+ const row={name:f.n.value.trim(),company:f.co.value.trim(),contact:f.ct.value.trim(),message:f.ms.value.trim(),page:location.href};
+ st.textContent="Sending…";let ok=false;try{if(sb){const r=await sb.from("hire_inquiries").insert(row);ok=!r.error}}catch(x){}
+ T.push(Date.now());localStorage.hrl=JSON.stringify(T);
+ if(ok){st.textContent="Thanks — message received. I’ll reply soon.";f.reset()}else{location.href="mailto:"+(CC.email||DEF.email)+"?subject="+encodeURIComponent("Portfolio enquiry from "+row.name)+"&body="+encodeURIComponent(row.message+"\n\n"+row.name+" · "+row.contact);st.textContent="Opening your email app…"}};
+$("#qr").src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data="+encodeURIComponent(location.href.split("#")[0]);
+$("#cp").onclick=e=>{e.preventDefault();navigator.clipboard.writeText(location.href.split("#")[0]);e.target.textContent="Copied ✓"};
+$("#pr").onclick=e=>{e.preventDefault();print()};
+$("#vc").onclick=e=>{e.preventDefault();const c=CC,n=c.hero_name||DEF.hero_name,v="BEGIN:VCARD\nVERSION:3.0\nFN:"+n+"\nEMAIL:"+(c.email||DEF.email)+"\nTEL:"+(c.phone||DEF.phone)+"\nURL:"+(c.linkedin_url||DEF.linkedin_url)+"\nEND:VCARD";const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([v],{type:"text/vcard"}));a.download=n.replace(/\s+/g,"_")+".vcf";a.click()};
+const pal=$("#pal"),pi=$("#pi"),pl=$("#pl");let items=[],sel=0;
+function popen(){const c=CC,g=(k,d)=>c[k]&&c[k].length?c[k]:d,go=q=>()=>{const e=$(q);e&&e.scrollIntoView({behavior:"smooth"})};
+ items=[...Object.entries({About:"#about",Experience:"#experience",Projects:"#work",Skills:"#stack","GitHub repos":"#repos",Certifications:"#creds",Connect:"#connect",Contact:"#contact"}).map(([n,q])=>["Section",n,go(q)]),...g("projects",DEF.projects).map(p=>["Project",p.title,go("#work")]),...g("skills",DEF.skills).map(x=>["Skills",x.category+": "+(x.items||[]).join(", "),go("#stack")]),...g("certifications",DEF.certifications).map(x=>["Credential",x.name,go("#creds")]),["Command","Toggle light / dark",()=>$("#bTheme").click()],["Command","Toggle recruiter mode",()=>$("#bRec").click()],["Command","Open résumé",()=>open(c.resume_url||DEF.resume_url,"_blank")],["Command","Print résumé",()=>print()],["Command","Copy email",()=>navigator.clipboard.writeText(c.email||DEF.email)]];
+ pal.classList.remove("hide");pi.value="";prender();pi.focus()}
+function prender(){const q=pi.value.toLowerCase(),r=items.filter(i=>(i[0]+i[1]).toLowerCase().includes(q)).slice(0,30);sel=0;pl.innerHTML=r.map((i,k)=>`<div class="pr${k?"":" on"}" data-k="${k}"><span class="m">${i[0]}</span> ${esc(i[1])}</div>`).join("");pl._r=r}
+pi.oninput=prender;pl.onclick=e=>{const d=e.target.closest(".pr");if(d)prun(+d.dataset.k)};pal.onclick=e=>{if(e.target===pal)pal.classList.add("hide")};$("#bSrch").onclick=popen;
+function prun(k){const i=pl._r[k];if(i){pal.classList.add("hide");i[2]()}}
+addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();popen()}if(e.key==="Escape")pal.classList.add("hide");if(!pal.classList.contains("hide")){const n=pl.children.length;if(n&&(e.key==="ArrowDown"||e.key==="ArrowUp")){e.preventDefault();sel=(sel+(e.key==="ArrowDown"?1:-1)+n)%n;[...pl.children].forEach((d,k)=>d.classList.toggle("on",k===sel));pl.children[sel].scrollIntoView({block:"nearest"})}if(e.key==="Enter"){e.preventDefault();prun(sel)}}});
 /* statement: tokens are words, {b:} outlined phrase, {s:} inline object slot */
 const SL={star:'<svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>',eye:'<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle id="pup" cx="12" cy="12" r="3.2" fill="currentColor"/></svg>',chip:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>'};
 const LEAD=["I’m Yashwanth,","a","software","engineer","who","builds",{b:"intelligent systems"},"that",{s:"eye"},"see,","read","and","decide","—","then","ships","them","as",{s:"chip"},"reliable","full-stack","products."];
@@ -198,6 +284,7 @@ async function load(){
  let c={};
  try{if(window.supabase&&typeof SUPABASE_URL!=="undefined"&&SUPABASE_URL){
   sb=sb||supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  if(!sessionStorage.pv){sessionStorage.pv=1;log("page_view",location.pathname)}
   const draft=new URLSearchParams(location.search).get("preview")==="draft";
   let r=await sb.from("site_content").select("content").eq("id",draft?"draft":"main").single();
   if(!r.data&&draft)r=await sb.from("site_content").select("content").eq("id","main").single();
