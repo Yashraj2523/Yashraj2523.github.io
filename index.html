@@ -26,9 +26,9 @@ nav button{font:500 .68rem var(--mono);letter-spacing:.08em;text-transform:upper
 nav button:hover{background:var(--ink);color:var(--paper)}
 #hero{position:relative;min-height:84svh;padding:88px 6vw 48px;overflow:hidden}
 #lit{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(var(--glow) 1px,transparent 1px),linear-gradient(90deg,var(--glow) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(150px 150px at var(--mx,-999px) var(--my,-999px),#000,transparent);mask-image:radial-gradient(150px 150px at var(--mx,-999px) var(--my,-999px),#000,transparent)}
-#copy{position:relative;max-width:min(62%,880px);z-index:2}
+#copy{position:relative;max-width:min(62%,1100px);z-index:2}
 h1{font:300 clamp(1.7rem,4.2vw,3.4rem)/1.1 var(--serif);letter-spacing:-.02em}
-#body{margin-top:14px;font-size:clamp(.95rem,1.3vw,1.1rem);color:var(--mut);max-width:560px}
+#body{margin-top:14px;font-size:clamp(.95rem,1.3vw,1.1rem);color:var(--mut);max-width:680px}
 .w{display:inline-block;margin-right:.26em;transition:opacity .25s}
 .building .w:not(.on){opacity:0}
 .box{border:1.5px dashed var(--ink);padding:0 .22em;border-radius:3px}
@@ -79,7 +79,7 @@ footer{padding:18px 6vw 34px;color:var(--mut)}
 .row a{text-decoration:none;border-bottom:1px solid var(--ink)}
 .hide{display:none!important}.mut{color:var(--mut)}
 :root{--c1:#ff7a8a;--c2:#19b894;--c3:#f4b740;--c4:#8f7cff;--t1:rgba(255,122,138,.17);--t2:rgba(25,184,148,.17);--t3:rgba(244,183,64,.22);--t4:rgba(143,124,255,.17)}
-.slot.s-eye{vertical-align:-.26em}
+.slot.s-eye{vertical-align:-.2em}
 #qrbox{position:absolute;right:calc(6vw + min(19vw,240px) + 18px);top:60px;z-index:3;width:92px;text-align:center}
 #qrbox svg{display:block;width:92px;height:92px;border:1px solid var(--ink);border-radius:3px}#qrbox .m{display:block;margin-top:5px;color:var(--mut);font-size:.6rem}
 p.m.rv::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c2);margin-right:8px;vertical-align:1px}
@@ -103,6 +103,11 @@ section.s:nth-of-type(4n+2) p.m.rv::before{background:var(--c1)}section.s:nth-of
 #pl{overflow:auto}.pr{padding:10px 16px;cursor:pointer;display:flex;gap:12px;align-items:baseline}.pr.on,.pr:hover{background:var(--ink);color:var(--paper)}.pr .m{min-width:86px;opacity:.7}
 @media print{nav,.agent,#lit,#photo,#note,.hf,.qr,.go,#repos,#connect,#qrbox,#pal,button{display:none!important}:root{--paper:#fff;--ink:#000;--mut:#333;--card:#fff;--grid:transparent}body,html{background:#fff!important}#hero{min-height:0;padding:10px 0;background:none}.rv,.building .w{opacity:1!important;transform:none!important}section.s{padding:18px 0;break-inside:avoid}}
 @media(max-width:860px){#qrbox{position:relative;right:auto;top:auto;margin:0 0 14px;display:block}#copy{max-width:100%}.obj{position:relative;right:auto;top:auto;width:auto;max-width:360px;margin-top:14px;translate:none;rotate:0deg}.row{grid-template-columns:1fr auto}.row .m:nth-child(2){grid-column:1}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--t1:rgba(255,122,138,.13);--t2:rgba(25,184,148,.14);--t3:rgba(244,183,64,.12);--t4:rgba(143,124,255,.15)}}
+:root[data-theme="dark"]{--t1:rgba(255,122,138,.13);--t2:rgba(25,184,148,.14);--t3:rgba(244,183,64,.12);--t4:rgba(143,124,255,.15)}
+#side{position:absolute;right:6vw;top:88px;width:min(19vw,240px);display:flex;flex-direction:column;gap:22px;z-index:3}
+#side .obj{position:relative;right:auto;top:auto;width:100%}
+@media(max-width:860px){#side{position:static;width:auto;gap:0}#side .obj{max-width:360px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -118,8 +123,10 @@ section.s:nth-of-type(4n+2) p.m.rv::before{background:var(--c1)}section.s:nth-of
   <div id="copy"><h1 id="lead"></h1><p id="body"></p>
     <div class="obj" id="ess"><span class="m">Essentially</span>Full-stack engineer with an applied AI/ML core — I design, train, explain and deploy software, from CNN vision systems to secure web platforms.</div>
   </div>
+  <div id="side">
   <div class="obj" id="photo"><div><img id="portrait" alt="Portrait of Yashwanth R" src="images/profile/me1.jpg"></div><span class="m">portrait.jpg</span></div>
   <div class="obj" id="note"><span class="m">Now</span>Open to full-time roles in software, AI/ML and full-stack. M.Tech at VIT Vellore, CGPA 7.97, graduating 2026.</div>
+  </div>
 </section>
 
 <div id="dynA"></div>
@@ -250,7 +257,7 @@ function prun(k){const i=pl._r[k];if(i){pal.classList.add("hide");i[2]()}}
 addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();popen()}if(e.key==="Escape")pal.classList.add("hide");if(!pal.classList.contains("hide")){const n=pl.children.length;if(n&&(e.key==="ArrowDown"||e.key==="ArrowUp")){e.preventDefault();sel=(sel+(e.key==="ArrowDown"?1:-1)+n)%n;[...pl.children].forEach((d,k)=>d.classList.toggle("on",k===sel));pl.children[sel].scrollIntoView({block:"nearest"})}if(e.key==="Enter"){e.preventDefault();prun(sel)}}});
 /* statement: tokens are words, {b:} outlined phrase, {s:} inline object slot */
 const SL={star:'<svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>',eye:'<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle id="pup" cx="12" cy="12" r="3.2" fill="currentColor"/></svg>',chip:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>'};
-const DL="I’m Yashwanth, a software engineer who builds [intelligent systems] that {eye} see, read and decide — then ships them as {chip} reliable full-stack products.",DB="M.Tech Software Engineering at VIT Vellore, graduating 2026. CNNs, NLP, FastAPI and secure backends — taken from model to deployment.";
+const DL="I’m Yashwanth, a software engineer who builds [intelligent systems] that see, read and decide — then ships them as {chip} reliable full-stack {eye} products.",DB="M.Tech Software Engineering at VIT Vellore, graduating 2026. CNNs, NLP, FastAPI and secure backends — taken from model to deployment.";
 const tok=t=>(String(t).match(/\[[^\]]+\]|\{\w+\}|\S+/g)||[]).map(x=>x[0]==="["?{b:x.slice(1,-1)}:x[0]==="{"?(SL[x.slice(1,-1)]?{s:x.slice(1,-1)}:""):x).filter(x=>x!=="");
 const mk=(t,w)=>typeof t==="string"?`<span class="${w}">${esc(t)}</span>`:t.b?`<span class="${w} box">${esc(t.b)}</span>`:`<span class="${w} slot s-${t.s}" style="color:var(--ink)">${SL[t.s]}</span>`;
 const W=[];function words(l,b){$("#lead").innerHTML=tok(l).map(t=>mk(t,"w")).join("");$("#body").innerHTML=tok(b).map(t=>mk(t,"w")).join("");W.length=0;W.push(...document.querySelectorAll(".w"))}
