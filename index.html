@@ -105,9 +105,27 @@ section.s:nth-of-type(4n+2) p.m.rv::before{background:var(--c1)}section.s:nth-of
 @media(max-width:860px){#qrbox{position:relative;right:auto;top:auto;margin:0 0 14px;display:block}#copy{max-width:100%}.obj{position:relative;right:auto;top:auto;width:auto;max-width:360px;margin-top:14px;translate:none;rotate:0deg}.row{grid-template-columns:1fr auto}.row .m:nth-child(2){grid-column:1}}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--t1:rgba(255,122,138,.13);--t2:rgba(25,184,148,.14);--t3:rgba(244,183,64,.12);--t4:rgba(143,124,255,.15)}}
 :root[data-theme="dark"]{--t1:rgba(255,122,138,.13);--t2:rgba(25,184,148,.14);--t3:rgba(244,183,64,.12);--t4:rgba(143,124,255,.15)}
-#side{position:absolute;right:6vw;top:88px;width:min(19vw,240px);display:flex;flex-direction:column;gap:22px;z-index:3}
+#side{position:absolute;right:19vw;top:60px;width:min(19vw,240px);display:flex;flex-direction:column;gap:14px;z-index:3}
+#side #qrbox{position:relative;right:auto;top:auto;align-self:center}
+#side #note{margin-left:56%}
+@media(max-width:1200px){#copy{max-width:54%}}
 #side .obj{position:relative;right:auto;top:auto;width:100%}
-@media(max-width:860px){#side{position:static;width:auto;gap:0}#side .obj{max-width:360px}}
+
+@media(max-width:860px){
+ body{font-size:15px}
+ nav{padding:8px 4vw;flex-wrap:nowrap;gap:8px}nav b{font-size:.78rem;letter-spacing:.14em}
+ nav .r{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px}nav .r::-webkit-scrollbar{display:none}
+ nav button{padding:6px 8px;font-size:.6rem;white-space:nowrap}#bRep{display:none}
+ #hero{display:flex;flex-direction:column;padding:68px 5vw 26px;min-height:auto}
+ #side{display:contents}
+ #side #qrbox{order:0;align-self:flex-start;margin:0 0 12px;width:72px}#qrbox svg{width:72px;height:72px}
+ #copy{order:1;max-width:100%}
+ #side #photo{order:2;align-self:flex-start;width:min(64vw,250px);margin:18px 0 0}
+ #side #note{order:3;align-self:flex-end;width:min(80vw,290px);margin:14px 0 0}
+ section.s{padding:32px 5vw}h2{margin:4px 0 16px}
+ .cards{grid-template-columns:1fr}.hf{max-width:none}.qr{flex-wrap:wrap}.mail{font-size:1.15rem}
+}
+@media(hover:none){.card:hover{transform:none;box-shadow:none}.row:hover{padding-left:0}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -115,15 +133,15 @@ section.s:nth-of-type(4n+2) p.m.rv::before{background:var(--c1)}section.s:nth-of
 <div id="lit"></div>
 <nav>
   <b>YASHWANTH</b>
-  <div class="r"><span class="m" id="clock">VLR</span><button id="bRec">Recruiter mode</button><button id="bSrch">Search ⌘K</button><button id="bTheme">Light / Dark</button><button id="bRep">Skip build</button></div>
+  <div class="r"><button id="bRec">Recruiter mode</button><button id="bSrch">Search ⌘K</button><button id="bTheme">Light / Dark</button><button id="bRep">Skip build</button></div>
 </nav>
 
 <section id="hero" class="building">
-  <div id="qrbox" title="Scan to open this portfolio"><svg id="qrsvg" viewBox="0 0 100 100" role="img" aria-label="QR code for this page"></svg><span class="m">Scan me</span></div>
   <div id="copy"><h1 id="lead"></h1><p id="body"></p>
     <div class="obj" id="ess"><span class="m">Essentially</span>Full-stack engineer with an applied AI/ML core — I design, train, explain and deploy software, from CNN vision systems to secure web platforms.</div>
   </div>
   <div id="side">
+  <div id="qrbox" title="Scan to open this portfolio"><svg id="qrsvg" viewBox="0 0 100 100" role="img" aria-label="QR code for this page"></svg><span class="m">Scan me</span></div>
   <div class="obj" id="photo"><div><img id="portrait" alt="Portrait of Yashwanth R" src="images/profile/me1.jpg"></div><span class="m">portrait.jpg</span></div>
   <div class="obj" id="note"><span class="m">Now</span>Open to full-time roles in software, AI/ML and full-stack. M.Tech at VIT Vellore, CGPA 7.97, graduating 2026.</div>
   </div>
@@ -264,7 +282,6 @@ const W=[];function words(l,b){$("#lead").innerHTML=tok(l).map(t=>mk(t,"w")).joi
 words(DL,DB);words.l=DL;words.b=DB;
 const hero=$("#hero"),O=["#ess","#photo","#note"].map(s=>$(s));
 /* live clock, pattern, theme */
-const tick=()=>$("#clock").textContent="VLR "+new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit"}).format(new Date())+" IST";tick();setInterval(tick,20000);
 $("#bTheme").onclick=()=>R.dataset.theme=(R.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))==="dark"?"light":"dark";
 /* pointer: lit cell, sway, eye */
 addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();hero.style.setProperty("--mx",e.clientX-r.left+"px");hero.style.setProperty("--my",e.clientY-r.top+"px");
