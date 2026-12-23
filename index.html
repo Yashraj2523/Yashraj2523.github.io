@@ -362,8 +362,8 @@ async function build(){
 }
 $("#bRep").onclick=()=>hero.classList.contains("building")?finish():build();
 /* section links, scroll progress, project popup, card tilt, structured print */
-const NL=[["about","#about","About"],["experience","#experience","Experience"],["projects","#work","Projects"],["skills","#stack","Skills"],["certs","#creds","Credentials"],["contact","#contact","Contact"]];
-const BB=[["#hero","Home"],["#work","Projects"],["#stack","Skills"],["#creds","Creds"],["#contact","Contact"]];
+const NL=[["about","#about","About"],["experience","#experience","Experience"],["projects","#work","Projects"],["skills","#stack","Skills"],["certs","#creds","Certifications"],["contact","#contact","Contact"]];
+const BB=[["#hero","Home"],["#work","Projects"],["#stack","Skills"],["#creds","Certs"],["#contact","Contact"]];
 let spy=null;
 function navLinks(){const ok=q=>{const e=$(q);return e&&e.style.display!=="none"};
  $("#nl").innerHTML=NL.filter(x=>ok(x[1])).map(x=>`<a href="${x[1]}">${x[2]}</a>`).join("");
